@@ -46,7 +46,7 @@ function OpayReturnPage() {
 						setError(
 							data.opayStatus
 								? `Payment ${data.opayStatus.toLowerCase()}`
-								: 'Payment was not completed.',
+								: 'Payment was not completed, please try again.',
 						);
 						return;
 					}
