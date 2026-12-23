@@ -18,7 +18,7 @@ function OpayReturnPage() {
 	useEffect(() => {
 		if (!reference) {
 			setStatus('failed');
-			setError('No payment reference found.');
+			setError('No payment reference found please try again.');
 			return;
 		}
 
