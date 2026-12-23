@@ -1,5 +1,5 @@
 import ProductCard from '../product/ProductCard';
-// import product from '../../data/product';
+import '../../style/featured.css';
 
 function Featured(props) {
 	return (
@@ -9,7 +9,7 @@ function Featured(props) {
 				<p>Trending pieces selected for this season.</p>
 			</div>
 
-			<div className="products-grid featured-slider">
+			<div className="featured-grid">
 				{props.products
 					.filter(
 						(p) =>
@@ -19,14 +19,21 @@ function Featured(props) {
 					.map((p) => (
 						<ProductCard
 							key={p.id}
-							onAddToCart={() => props.onAddToCart(p)}
 							productId={p.id}
-							title={p.title}
-							price={p.price}
+							slug={p.slug}
 							image={p.image}
+							images={p.images}
+							title={p.title}
+							description={p.description}
+							price={p.price}
+							compareAtPrice={p.compareAtPrice}
+							stock={p.stock}
+							variants={p.variants}
+							category={p.category}
 							statusText={p.statusText}
 							statusClass={p.statusClass}
 							onBuyNow={() => props.onBuyNow(p)}
+							onAddToCart={() => props.onAddToCart(p)}
 						/>
 					))}
 			</div>

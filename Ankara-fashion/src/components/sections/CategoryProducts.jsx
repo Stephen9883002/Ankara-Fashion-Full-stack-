@@ -72,14 +72,21 @@ function CategoryProducts(props) {
 						.map((p) => (
 							<ProductCard
 								key={p.id}
-								onAddToCart={() => props.onAddToCart(p)}
 								productId={p.id}
-								title={p.title}
-								price={p.price}
+								slug={p.slug}
 								image={p.image}
+								images={p.images}
+								title={p.title}
+								description={p.description}
+								price={p.price}
+								compareAtPrice={p.compareAtPrice}
+								stock={p.stock}
+								variants={p.variants}
+								category={p.category}
 								statusText={p.statusText}
 								statusClass={p.statusClass}
-								onBuyNow={() => props.onBuyNow(p)}
+								onBuyNow={() => onBuyNow(p)}
+								onAddToCart={() => onAddToCart(p)}
 							/>
 						))}
 				</div>

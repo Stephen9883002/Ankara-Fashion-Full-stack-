@@ -43,6 +43,27 @@ function OrderInvoice(props) {
 						</span>
 						<p className="card-meta-primary-content">{order.address}</p>
 					</div>
+					<div className="admin-side-card">
+						<h3>Delivery Info</h3>
+						{order.is_pickup ? (
+							<p className="admin-side-note">
+								<strong>Pickup at store</strong>
+							</p>
+						) : (
+							<>
+								<p>
+									<strong>Zone:</strong> {order.delivery_zone_name || '—'}
+								</p>
+								<p>
+									<strong>Delivery fee:</strong> ₦
+									{Number(order.delivery_fee || 0).toLocaleString()}
+								</p>
+							</>
+						)}
+						<p className="admin-side-note">
+							<strong>Total:</strong> ₦{Number(order.total).toLocaleString()}
+						</p>
+					</div>
 
 					<div className="account-invoice-info-card">
 						<span className="card-meta-caption-title">Customer Identity</span>
@@ -78,6 +99,17 @@ function OrderInvoice(props) {
 											<strong className="manifest-item-title-name">
 												{item.title}
 											</strong>
+											{item.size && (
+												<p
+													style={{
+														margin: 0,
+														fontSize: '0.78rem',
+														color: '#6b5d3e',
+													}}
+												>
+													Size: {item.size}
+												</p>
+											)}
 											<p className="manifest-item-unit-pricing">
 												Qty: {item.qty} × ₦{item.price.toLocaleString()}
 											</p>

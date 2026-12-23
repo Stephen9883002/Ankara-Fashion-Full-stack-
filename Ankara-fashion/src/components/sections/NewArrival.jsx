@@ -1,4 +1,5 @@
 import ProductCard from '../product/ProductCard';
+import '../../style/newarrival.css';
 
 function NewArrival(props) {
 	return (
@@ -8,7 +9,7 @@ function NewArrival(props) {
 				<p>Fresh styles recently added to our collection.</p>
 			</div>
 
-			<div className="products-grid new-slider">
+			<div className="newarrival-grid">
 				{props.products
 					.filter(
 						(p) =>
@@ -18,14 +19,21 @@ function NewArrival(props) {
 					.map((p) => (
 						<ProductCard
 							key={p.id}
-							onAddToCart={() => props.onAddToCart(p)}
 							productId={p.id}
-							title={p.title}
-							price={p.price}
+							slug={p.slug}
 							image={p.image}
+							images={p.images}
+							title={p.title}
+							description={p.description}
+							price={p.price}
+							compareAtPrice={p.compareAtPrice}
+							stock={p.stock}
+							variants={p.variants}
+							category={p.category}
 							statusText={p.statusText}
 							statusClass={p.statusClass}
 							onBuyNow={() => props.onBuyNow(p)}
+							onAddToCart={() => props.onAddToCart(p)}
 						/>
 					))}
 			</div>

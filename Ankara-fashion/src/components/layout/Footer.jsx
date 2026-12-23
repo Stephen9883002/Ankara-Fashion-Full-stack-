@@ -34,16 +34,22 @@ function Footer() {
 				<div className="footer-info">
 					<h4>Contact Us</h4>
 					<p>Email: support@ankarafashion.com</p>
-					<p>Phone: +234-555-555-555</p>
-					<p>41 Layi Yusuf Cres, Lekki Phase 1</p>
+					<p>Phone: 07019518494</p>
+					<p>10 udi street osbone estate ikoyi lagos</p>
 					<div className="social-icons">
-						<a href="#" aria-label="Instagram">
+						<a
+							href="https://www.instagram.com/jericksyt_dev?mdxt=N3Fwa3d0cWJmeW05&utm_source=qr"
+							aria-label="Instagram"
+						>
 							<img src="./img/insta.PNG" alt="Instagram" />
 						</a>
-						<a href="#" aria-label="Facebook">
+						<a href="https://github.com/Stephen9883002" aria-label="Facebook">
 							<img src="./img/fb.WEBP" alt="Facebook" />
 						</a>
-						<a href="#" aria-label="TikTok">
+						<a
+							href="https://www.tiktok.com/@je.ricks6?_r=1&_t=ZS-9Ar59QrkueH"
+							aria-label="TikTok"
+						>
 							<img src="./img/tik.PNG" alt="TikTok" />
 						</a>
 					</div>

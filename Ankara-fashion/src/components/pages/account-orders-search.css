@@ -1,0 +1,147 @@
+/* ==========================================================================
+   ANKARA FASHION — ACCOUNT ORDERS LIVE SEARCH & VALIDATION (SCOPED)
+   ========================================================================== */
+
+.ankara-account-orders-wrap {
+	width: 100%;
+	font-family: inherit;
+}
+
+.ankara-order-search-panel {
+	margin-bottom: 18px;
+	max-width: 680px;
+}
+
+.ankara-order-search-box {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	height: 44px;
+	padding: 0 14px;
+	border-radius: 999px;
+	background-color: #ffffff;
+	border: 1px solid #e8e0d0;
+	box-shadow: 0 4px 12px rgba(26, 26, 26, 0.04);
+	transition:
+		border-color 0.2s ease,
+		box-shadow 0.2s ease;
+}
+
+.ankara-order-search-box:focus-within {
+	border-color: #e6a900;
+	box-shadow: 0 0 0 3px rgba(230, 169, 0, 0.16);
+}
+
+.ankara-order-search-box.has-warning {
+	border-color: #a12525;
+	box-shadow: 0 0 0 3px rgba(161, 37, 37, 0.12);
+}
+
+.ankara-order-search-icon {
+	font-size: 20px;
+	color: #6b5d3e;
+	flex-shrink: 0;
+}
+
+.ankara-order-search-input {
+	flex: 1 1 auto;
+	width: 100%;
+	min-width: 0;
+	border: none;
+	outline: none;
+	background: transparent;
+	font-family: inherit;
+	font-size: 0.88rem;
+	color: #1a1a1a;
+}
+
+.ankara-order-search-input::placeholder {
+	color: #9b8e74;
+}
+
+.ankara-order-search-clear {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 24px;
+	height: 24px;
+	border: none;
+	border-radius: 50%;
+	background-color: #f5f2ed;
+	color: #1a1a1a;
+	cursor: pointer;
+	padding: 0;
+	flex-shrink: 0;
+}
+
+.ankara-order-search-clear .material-icons-sharp {
+	font-size: 15px;
+}
+
+.ankara-order-validation-msg {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: 8px 6px 0;
+	font-size: 0.8rem;
+	color: #6b5d3e;
+}
+
+.ankara-order-validation-msg.is-error {
+	color: #a12525;
+	font-weight: 600;
+}
+
+.ankara-order-validation-msg .material-icons-sharp {
+	font-size: 16px;
+}
+
+.ankara-orders-empty-card.is-not-found {
+	max-width: 680px;
+	text-align: center;
+	padding: 32px 20px;
+	border-radius: 16px;
+	background-color: #ffffff;
+	border: 1px solid #e8e0d0;
+	box-shadow: 0 4px 14px rgba(26, 26, 26, 0.04);
+}
+
+.ankara-orders-empty-card.is-not-found .material-icons-sharp {
+	font-size: 34px;
+	color: #a12525;
+	margin-bottom: 6px;
+}
+
+.ankara-orders-empty-card.is-not-found h3 {
+	margin: 0 0 6px;
+	font-size: 1.05rem;
+	font-weight: 800;
+	color: #1a1a1a;
+}
+
+.ankara-orders-empty-card.is-not-found p {
+	margin: 0 auto 14px;
+	max-width: 420px;
+	font-size: 0.85rem;
+	line-height: 1.5;
+	color: #6b5d3e;
+}
+
+.ankara-reset-search-btn {
+	height: 36px;
+	padding: 0 18px;
+	border: none;
+	border-radius: 999px;
+	background-color: #1a1a1a;
+	color: #ffffff;
+	font-family: inherit;
+	font-size: 0.8rem;
+	font-weight: 700;
+	cursor: pointer;
+	transition: background-color 0.18s ease;
+}
+
+.ankara-reset-search-btn:hover {
+	background-color: #e6a900;
+	color: #1a1a1a;
+}

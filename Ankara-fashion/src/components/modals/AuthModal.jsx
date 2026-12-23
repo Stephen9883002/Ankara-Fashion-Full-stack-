@@ -5,7 +5,7 @@ import {
 	MIN_PASSWORD_LENGTH,
 	getPasswordStrength,
 } from '../../utills/passwordStrength';
-import { API_URL } from '../../config'; // Use correct relative path to config.js
+import { API_URL } from '../../config';
 
 function AuthModal(props) {
 	const [signupName, setSignupName] = useState('');
@@ -54,42 +54,35 @@ function AuthModal(props) {
 			setAuthError('Please fill in every field.');
 			return;
 		}
-
 		if (signupPassword.length < MIN_PASSWORD_LENGTH) {
 			setAuthError(
 				`Password must be at least ${MIN_PASSWORD_LENGTH} characters.`,
 			);
 			return;
 		}
-
 		if (strength.level < 3) {
 			setAuthError(
 				'Please choose a stronger password. Mix upper and lower case letters, numbers or symbols.',
 			);
 			return;
 		}
-
 		if (signupPassword !== signupConfirm) {
 			setAuthError('Passwords do not match.');
 			return;
 		}
 
 		setIsSubmitting(true);
-
 		try {
 			const response = await fetch(`${API_URL}/register`, {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
 				body: JSON.stringify({ fullName, email, password: signupPassword }),
 			});
-
 			const data = await response.json();
-
 			if (!response.ok) {
 				setAuthError(data.error || 'Something went wrong. Please try again.');
 				return;
 			}
-
 			setLoginEmail(email);
 			setSignupName('');
 			setSignupEmail('');
@@ -111,28 +104,23 @@ function AuthModal(props) {
 		setAuthNotice('');
 
 		const email = loginEmail.trim().toLowerCase();
-
 		if (!email || !loginPassword) {
 			setAuthError('Please enter both email and password.');
 			return;
 		}
 
 		setIsSubmitting(true);
-
 		try {
 			const response = await fetch(`${API_URL}/login`, {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
 				body: JSON.stringify({ email, password: loginPassword, rememberMe }),
 			});
-
 			const data = await response.json();
-
 			if (!response.ok) {
 				setAuthError(data.error || 'Invalid email or password.');
 				return;
 			}
-
 			props.onLoginSuccess(data.user, data.token, rememberMe);
 			closeModal();
 		} catch (error) {
@@ -145,277 +133,241 @@ function AuthModal(props) {
 
 	return (
 		<div
-			id="authModal"
-			className="ankara-auth-overlay-backdrop"
-			style={{
-				position: 'fixed',
-				top: 0,
-				left: 0,
-				width: '100vw',
-				height: '100vh',
-				backgroundColor: 'rgba(0, 0, 0, 0.65)',
-				backdropFilter: 'blur(4px)',
-				display: props.authView ? 'flex' : 'none',
-				alignItems: 'center',
-				justifyContent: 'center',
-				padding: '1.5rem',
-				overflowY: 'auto',
-				zIndex: 9999999999,
-				pointerEvents: 'auto',
-			}}
+			className={`am-overlay ${props.authView ? 'am-open' : ''}`}
 			onClick={(e) => {
 				if (e.target === e.currentTarget) closeModal();
 			}}
 		>
-			<div
-				className="ankara-auth-modal-card"
-				style={{
-					background: '#ffffff',
-					borderRadius: '16px',
-					width: '100%',
-					maxWidth: '480px',
-					boxShadow: '0 20px 40px rgba(0, 0, 0, 0.25)',
-					overflow: 'visible',
-					position: 'relative',
-					margin: 'auto',
-					display: 'block',
-					height: 'auto',
-				}}
-			>
-				{/* FIXED CLOSE ACTION ROW LAYER */}
-				<div
-					className="ankara-auth-dismiss-row"
+			<div className="am-card" role="dialog" aria-modal="true">
+				{/* LEFT — Sidebar with image (Desktop) */}
+				<aside
+					className="am-side"
 					style={{
-						display: 'flex',
-						justifyContent: 'flex-end',
-						padding: '1.25rem 1.5rem 0 1.5rem',
+						backgroundImage: 'url(/image/local%201%20(4).jpeg)',
 					}}
 				>
-					<button
-						className="ankara-auth-close-trigger"
-						type="button"
-						id="authCloseBtn"
-						aria-label="Close authentication window"
-						style={{
-							background: '#f3f4f6',
-							border: 'none',
-							color: '#4b5563',
-							fontSize: '1.5rem',
-							width: '32px',
-							height: '32px',
-							borderRadius: '50%',
-							display: 'flex',
-							alignItems: 'center',
-							justifyContent: 'center',
-							cursor: 'pointer',
-							zIndex: 99,
-						}}
-						onClick={(e) => {
-							e.stopPropagation(); /* Prevents click event leakage bubbles */
-							closeModal();
-						}}
-					>
-						&times;
-					</button>
-				</div>
-
-				{/* System Operational Alert Status Badges Banner */}
-				{authError && (
-					<div className="ankara-auth-global-error-panel" role="alert">
-						{authError}
+					<div className="am-side-overlay" />
+					<div className="am-side-content">
+						<span className="am-side-pill">Ankara Fashion</span>
+						<div className="am-side-brand">Ankara</div>
+						<div className="am-side-tagline">Fashion that speaks for you.</div>
+						<div className="am-side-sub">
+							Premium Nigerian fashion — dresses, menswear, jewelry, bags,
+							watches, and Ankara fabrics.
+						</div>
 					</div>
-				)}
-				{authNotice && (
-					<div className="ankara-auth-global-notice-panel">{authNotice}</div>
-				)}
+				</aside>
 
-				{/* PANEL 1: SIGN-UP ACCOUNT CREATION FORM MANIFEST */}
-				<div
-					className="ankara-auth-form-panel"
-					id="signupForm"
-					style={{
-						display: props.authView !== 'login' ? 'block' : 'none',
-					}}
-				>
-					<h2>Create Your Account</h2>
-					<p>Join Ankara Fashion today</p>
-
-					<form
-						className="ankara-auth-form-group"
-						id="signupFormElement"
-						onSubmit={handleSignup}
-					>
-						<input
-							type="text"
-							id="signupName"
-							placeholder="Full Name"
-							aria-label="Full Name"
-							autoComplete="name"
-							value={signupName}
-							onChange={(e) => setSignupName(e.target.value)}
-							required
-						/>
-						<input
-							type="email"
-							id="signupEmail"
-							placeholder="Email Address"
-							aria-label="Email Address"
-							autoComplete="email"
-							value={signupEmail}
-							onChange={(e) => setSignupEmail(e.target.value)}
-							required
-						/>
-
-						<PasswordField
-							id="signupPassword"
-							placeholder="Password"
-							autoComplete="new-password"
-							value={signupPassword}
-							onChange={setSignupPassword}
-						/>
-
-						{signupPassword && (
-							<div
-								className="ankara-password-meter-box"
-								style={{ marginTop: '0.5rem', marginBottom: '0.5rem' }}
-							>
-								<div
-									className="ankara-meter-bar-track"
-									style={{ display: 'flex', gap: '0.35rem', width: '100%' }}
-								>
-									{[1, 2, 3, 4, 5].map((segment) => (
-										<span
-											key={segment}
-											className={`ankara-meter-segment-block ${
-												strength.level >= segment
-													? 'level-' + strength.level
-													: ''
-											}`}
-										></span>
-									))}
-								</div>
-								<small
-									className="ankara-meter-label-caption"
-									style={{
-										display: 'block',
-										marginTop: '0.25rem',
-										fontWeight: 600,
-									}}
-								>
-									{strength.label}
-								</small>
-							</div>
-						)}
-
-						<small className="ankara-auth-hint-text">
-							Use at least {MIN_PASSWORD_LENGTH} characters, not 123456 😂.
-						</small>
-
-						<PasswordField
-							id="signupConfirmPassword"
-							placeholder="Confirm Password"
-							autoComplete="new-password"
-							value={signupConfirm}
-							onChange={setSignupConfirm}
-						/>
-
-						{signupConfirm && signupConfirm !== signupPassword && (
-							<small className="ankara-auth-field-error-alert">
-								Passwords do not match.
-							</small>
-						)}
-
-						<button
-							type="submit"
-							className="ankara-auth-submit-btn"
-							id="createAccountBtn"
-							disabled={isSubmitting}
-						>
-							{isSubmitting ? 'Creating account...' : 'Create Account'}
-						</button>
-					</form>
-
-					<p className="ankara-auth-footer-toggle-prompt">
-						Already have an account?{' '}
+				{/* RIGHT — Form panel */}
+				<div className="am-form">
+					<div className="am-topbar">
+						<span className="am-mobile-brand">Ankara Fashion</span>
 						<button
 							type="button"
-							className="ankara-auth-inline-link-btn"
-							id="showLoginBtn"
+							className="am-close-btn"
+							aria-label="Close"
+							onClick={closeModal}
+						>
+							&times;
+						</button>
+					</div>
+
+					<div className="am-segmented" role="tablist">
+						<button
+							type="button"
+							role="tab"
+							aria-selected={props.authView === 'login'}
+							className={`am-seg-btn ${props.authView === 'login' ? 'active' : ''}`}
 							onClick={() => switchView('login')}
 						>
 							Log In
 						</button>
-					</p>
-				</div>
-
-				{/* PANEL 2: RETURNING USERS SIGN-IN LOGIN VIEW */}
-				<div
-					className="ankara-auth-form-panel"
-					id="loginForm"
-					style={{
-						display: props.authView === 'login' ? 'block' : 'none',
-					}}
-				>
-					<h2>Welcome Back</h2>
-					<p>Sign in to your account</p>
-
-					<form
-						className="ankara-auth-form-group"
-						id="loginFormElement"
-						onSubmit={handleLogin}
-					>
-						<input
-							type="email"
-							id="loginEmail"
-							placeholder="Email Address"
-							aria-label="Email Address"
-							autoComplete="email"
-							value={loginEmail}
-							onChange={(e) => setLoginEmail(e.target.value)}
-							required
-						/>
-
-						<PasswordField
-							id="loginPassword"
-							placeholder="Password"
-							autoComplete="current-password"
-							value={loginPassword}
-							/* FIXED THE TYPO HERE: Correctly updates login state variable values */
-							onChange={setLoginPassword}
-						/>
-
-						<div className="ankara-auth-utility-row">
-							<label className="ankara-auth-checkbox-label">
-								<input
-									type="checkbox"
-									checked={rememberMe}
-									onChange={(e) => setRememberMe(e.target.checked)}
-								/>
-								<span>Remember me</span>
-							</label>
-						</div>
-
-						<button
-							type="submit"
-							className="ankara-auth-submit-btn"
-							id="signInBtn"
-							disabled={isSubmitting}
-						>
-							{isSubmitting ? 'Signing in...' : 'Sign In'}
-						</button>
-					</form>
-
-					<p className="ankara-auth-footer-toggle-prompt">
-						Don't have an account?{' '}
 						<button
 							type="button"
-							className="ankara-auth-inline-link-btn"
-							id="showSignupBtn"
+							role="tab"
+							aria-selected={props.authView !== 'login'}
+							className={`am-seg-btn ${props.authView !== 'login' ? 'active' : ''}`}
 							onClick={() => switchView('signup')}
 						>
 							Sign Up
 						</button>
-					</p>
+					</div>
+
+					{authError && (
+						<div className="am-error" role="alert">
+							{authError}
+						</div>
+					)}
+					{authNotice && <div className="am-notice">{authNotice}</div>}
+
+					{/* ===== SIGNUP ===== */}
+					{props.authView !== 'login' && (
+						<div className="am-panel">
+							<h2 className="am-title">Create Your Account</h2>
+							<p className="am-subtitle">Join Ankara Fashion today</p>
+
+							<form className="am-form-group" onSubmit={handleSignup}>
+								<div className="am-field">
+									<label className="am-label">Full Name</label>
+									<input
+										type="text"
+										className="am-input"
+										placeholder="Your full name"
+										autoComplete="name"
+										value={signupName}
+										onChange={(e) => setSignupName(e.target.value)}
+										required
+									/>
+								</div>
+
+								<div className="am-field">
+									<label className="am-label">Email</label>
+									<input
+										type="email"
+										className="am-input"
+										placeholder="you@example.com"
+										autoComplete="email"
+										value={signupEmail}
+										onChange={(e) => setSignupEmail(e.target.value)}
+										required
+									/>
+								</div>
+
+								<div className="am-field">
+									<label className="am-label">Password</label>
+									<PasswordField
+										id="signupPassword"
+										placeholder="Create a password"
+										autoComplete="new-password"
+										value={signupPassword}
+										onChange={setSignupPassword}
+									/>
+
+									{signupPassword && (
+										<div className="am-strength">
+											<div className="am-strength-bar">
+												{[1, 2, 3, 4, 5].map((seg) => (
+													<span
+														key={seg}
+														className={`am-strength-seg ${
+															strength.level >= seg
+																? 'active lvl-' + strength.level
+																: ''
+														}`}
+													/>
+												))}
+											</div>
+											<small className="am-strength-label">
+												{strength.label}
+											</small>
+										</div>
+									)}
+
+									<small className="am-hint">
+										At least {MIN_PASSWORD_LENGTH} characters. Not 123456 😂
+									</small>
+								</div>
+
+								<div className="am-field">
+									<label className="am-label">Confirm Password</label>
+									<PasswordField
+										id="signupConfirmPassword"
+										placeholder="Repeat password"
+										autoComplete="new-password"
+										value={signupConfirm}
+										onChange={setSignupConfirm}
+									/>
+
+									{signupConfirm && signupConfirm !== signupPassword && (
+										<small className="am-field-error">
+											Passwords do not match.
+										</small>
+									)}
+								</div>
+
+								<button
+									type="submit"
+									className="am-submit"
+									disabled={isSubmitting}
+								>
+									{isSubmitting ? 'Creating account...' : 'Create Account'}
+								</button>
+							</form>
+
+							<p className="am-switch">
+								Already have an account?{' '}
+								<button
+									type="button"
+									className="am-link"
+									onClick={() => switchView('login')}
+								>
+									Log In
+								</button>
+							</p>
+						</div>
+					)}
+
+					{/* ===== LOGIN ===== */}
+					{props.authView === 'login' && (
+						<div className="am-panel">
+							<h2 className="am-title">Welcome Back</h2>
+							<p className="am-subtitle">Sign in to your account</p>
+
+							<form className="am-form-group" onSubmit={handleLogin}>
+								<div className="am-field">
+									<label className="am-label">Email</label>
+									<input
+										type="email"
+										className="am-input"
+										placeholder="you@example.com"
+										autoComplete="email"
+										value={loginEmail}
+										onChange={(e) => setLoginEmail(e.target.value)}
+										required
+									/>
+								</div>
+
+								<div className="am-field">
+									<label className="am-label">Password</label>
+									<PasswordField
+										id="loginPassword"
+										placeholder="Your password"
+										autoComplete="current-password"
+										value={loginPassword}
+										onChange={setLoginPassword}
+									/>
+								</div>
+
+								<label className="am-checkbox">
+									<input
+										type="checkbox"
+										checked={rememberMe}
+										onChange={(e) => setRememberMe(e.target.checked)}
+									/>
+									<span>Remember me</span>
+								</label>
+
+								<button
+									type="submit"
+									className="am-submit"
+									disabled={isSubmitting}
+								>
+									{isSubmitting ? 'Signing in...' : 'Sign In'}
+								</button>
+							</form>
+
+							<p className="am-switch">
+								Don&apos;t have an account?{' '}
+								<button
+									type="button"
+									className="am-link"
+									onClick={() => switchView('signup')}
+								>
+									Sign Up
+								</button>
+							</p>
+						</div>
+					)}
 				</div>
 			</div>
 		</div>

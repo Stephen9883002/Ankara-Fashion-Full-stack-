@@ -1,0 +1,148 @@
+/* ========== OPAY RETURN PAGE ========== */
+
+.opr-shell {
+	min-height: 80vh;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 6rem 1rem 3rem;
+	background: #faf7f2;
+}
+
+.opr-card {
+	background: #ffffff;
+	border-radius: 20px;
+	padding: 2.5rem 2rem;
+	width: 100%;
+	max-width: 480px;
+	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+	border: 1px solid #f0e6d2;
+	text-align: center;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.85rem;
+}
+
+.opr-icon {
+	width: 72px;
+	height: 72px;
+	border-radius: 999px;
+	background: #fdf4e0;
+	color: #b8760e;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 2.2rem;
+	font-weight: 800;
+	margin-bottom: 0.5rem;
+}
+
+.opr-spinner {
+	width: 32px;
+	height: 32px;
+	border: 3px solid #f0e6d2;
+	border-top-color: #b8760e;
+	border-radius: 999px;
+	animation: opr-spin 0.8s linear infinite;
+}
+
+@keyframes opr-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.opr-title {
+	font-size: 1.5rem;
+	font-weight: 800;
+	color: #1a1a1a;
+	margin: 0;
+	letter-spacing: -0.01em;
+}
+
+.opr-text {
+	font-size: 0.95rem;
+	color: #6b5d3e;
+	line-height: 1.55;
+	margin: 0;
+	max-width: 360px;
+}
+
+.opr-meta {
+	font-size: 0.75rem;
+	color: #9a8a6a;
+	margin: 0;
+}
+
+.opr-ref {
+	font-size: 0.78rem;
+	color: #8a7a5e;
+	margin: 0.5rem 0 0;
+}
+
+.opr-ref code {
+	font-family: ui-monospace, 'Cascadia Code', monospace;
+	background: #f5f2ed;
+	padding: 0.15rem 0.5rem;
+	border-radius: 6px;
+	color: #4a3d1e;
+}
+
+.opr-actions {
+	display: flex;
+	gap: 0.5rem;
+	margin-top: 0.75rem;
+	flex-wrap: wrap;
+	justify-content: center;
+}
+
+.opr-btn {
+	padding: 0.75rem 1.25rem;
+	border-radius: 999px;
+	border: 1.5px solid #e8e0d0;
+	background: #ffffff;
+	color: #1a1a1a;
+	font-weight: 700;
+	font-size: 0.88rem;
+	cursor: pointer;
+	text-decoration: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 44px;
+	transition: all 0.15s;
+	font-family: inherit;
+}
+
+.opr-btn:hover {
+	border-color: #e6a900;
+	background: #fff8e6;
+}
+
+.opr-btn-primary {
+	background: #1a1a1a;
+	color: #ffffff;
+	border-color: #1a1a1a;
+}
+
+.opr-btn-primary:hover {
+	background: #000000;
+	border-color: #000000;
+}
+
+@media (max-width: 500px) {
+	.opr-card {
+		padding: 2rem 1.25rem;
+	}
+	.opr-title {
+		font-size: 1.25rem;
+	}
+	.opr-actions {
+		flex-direction: column;
+		width: 100%;
+	}
+	.opr-btn {
+		width: 100%;
+	}
+}

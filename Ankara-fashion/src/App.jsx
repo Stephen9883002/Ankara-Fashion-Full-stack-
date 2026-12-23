@@ -20,7 +20,7 @@ import product from './data/product.js';
 import OrderComfirmation from './components/modals/OrderComfirmation.jsx';
 import TrackOrderModal from './components/modals/TrackOrderModal.jsx';
 import MyOrdersModal from './components/modals/MyOrders.jsx';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import AccountPage from './components/pages/AccountPage.jsx';
 import AdminLogin from './Admin/AdminLogin.jsx';
 import AdminRoute from './Admin/AdminRoute.jsx';
@@ -33,7 +33,15 @@ import AdminUsersPage from './Admin/AdminUsersPage.jsx';
 import AdminAnalyticsPage from './Admin/AdminAnalyticsPage.jsx';
 import AdminSettingsPage from './Admin/AdminSettingsPage.jsx';
 import { API_URL } from './config';
-
+import AdminProductsPage from './Admin/AdminProductsPage';
+import AdminProductFormPage from './Admin/AdminProductFormPage';
+import CategoryPage from './components/pages/CategoryPage';
+import ProductDetailPage from './components/pages/ProductDetailPage';
+import SearchPage from './components/pages/SearchPage';
+import ContactSection from './components/sections/ContactSection';
+import AdminDeliveryFeesPage from './Admin/AdminDeliveryFeesPage';
+import OpayReturnPage from './components/pages/OpayReturnPage';
+import SupportChat from './components/support/SupportChat';
 function readSavedSession(key) {
 	return localStorage.getItem(key) || sessionStorage.getItem(key);
 }
@@ -53,6 +61,7 @@ function App() {
 	const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
 	const [checkoutItems, setCheckoutItems] = useState([]);
 	const [authView, setAuthView] = useState(null);
+	const location = useLocation();
 	// Backend start Here
 	const [serverProducts, setServerProducts] = useState([]);
 	const [checkoutFromCart, setCheckoutFromCart] = useState(true);
@@ -108,16 +117,38 @@ function App() {
 		setCheckoutItems(cartItems);
 		setCheckoutFromCart(false);
 		setIsCheckoutOpen(true);
+		setIsCartOpen(false);
 	}
 	function closeCheckout() {
 		setIsCheckoutOpen(false);
 	}
 	function openCheckoutWithItem(product) {
+		// Bundles: pass multiple products (the bundle items) into checkout at once
+		if (Array.isArray(product.items) && product.items.length > 0) {
+			const lines = product.items.map((it, idx) => ({
+				...it,
+				id: it.variantId
+					? `${it.productId}-${it.variantId}`
+					: it.id || `bundle-${idx}`,
+				qty: 1,
+				numericPrice: it.price,
+			}));
+			setCheckoutItems(lines);
+			setCheckoutFromCart(false);
+			setIsCheckoutOpen(true);
+			return;
+		}
+
+		// Single product — existing behavior
 		const numericPrice = product.price;
-		setCheckoutItems([{ ...product, qty: 1, numericPrice }]);
+		const id = product.variantId
+			? `${product.productId}-${product.variantId}`
+			: product.id;
+
+		setCheckoutItems([{ ...product, id, qty: 1, numericPrice }]);
+		setCheckoutFromCart(true);
 		setIsCheckoutOpen(true);
 	}
-
 	function clearCart() {
 		setCartItems([]);
 	}
@@ -129,14 +160,29 @@ function App() {
 		setCartItems((prevItems) => {
 			const numericPrice = newItem.price;
 
-			const existing = prevItems.find((item) => item.id === newItem.id);
+			// Unique key: product id + variant id (or just product id)
+			const key = newItem.variantId
+				? `${newItem.productId}-${newItem.variantId}`
+				: String(newItem.id);
+
+			const existing = prevItems.find((item) => {
+				const itemKey = item.variantId
+					? `${item.productId}-${item.variantId}`
+					: String(item.id);
+				return itemKey === key;
+			});
+
 			if (existing) {
-				return prevItems.map((item) =>
-					item.id === newItem.id ? { ...item, qty: item.qty + 1 } : item,
-				);
-			} else {
-				return [...prevItems, { ...newItem, qty: 1, numericPrice }];
+				return prevItems.map((item) => {
+					const itemKey = item.variantId
+						? `${item.productId}-${item.variantId}`
+						: String(item.id);
+					return itemKey === key ? { ...item, qty: item.qty + 1 } : item;
+				});
 			}
+
+			// Ensure consistent id shape — use the composite key
+			return [...prevItems, { ...newItem, id: key, qty: 1, numericPrice }];
 		});
 	}
 	function increaseQty(id) {
@@ -214,14 +260,95 @@ function App() {
 		setActiveCategory(id);
 		setScrollSignal((prev) => prev + 1);
 	}
+
 	return (
-		<Routes>
-			<Route
-				path="/"
-				element={
-					<>
-						<Navbar
-							onSearch={handleSearch}
+		<>
+			<Routes>
+				{/* ===== HOME PAGE ===== */}
+				<Route
+					path="/"
+					element={
+						<>
+							<Navbar
+								onSearch={handleSearch}
+								cartItems={cartItems}
+								onToggleCart={toggleCart}
+								onSetAuthView={setAuthView}
+								onOpenTrackOrder={() => setIsTrackOrderOpen(true)}
+								currentUser={currentUser}
+								onLogout={handleLogout}
+								onOpenMyOrders={() => setIsMyOrdersOpen(true)}
+							/>
+							<Hero />
+
+							<Categories onCategoryClick={handleCategoryClick} />
+							<NewArrival
+								onBuyNow={openCheckoutWithItem}
+								searchTerm={searchTerm}
+								onAddToCart={addToCart}
+								products={serverProducts}
+							/>
+							<BestSeller
+								onBuyNow={openCheckoutWithItem}
+								searchTerm={searchTerm}
+								onAddToCart={addToCart}
+								products={serverProducts}
+							/>
+							<Gallery />
+							<Featured
+								searchTerm={searchTerm}
+								onAddToCart={addToCart}
+								onBuyNow={openCheckoutWithItem}
+								products={serverProducts}
+							/>
+
+							<AboutBrand />
+							<ContactSection />
+							<TrustSection />
+
+							<WhyUs />
+							<CategoryProducts
+								activeCategory={activeCategory}
+								scrollSignal={scrollSignal}
+								searchTerm={searchTerm}
+								onAddToCart={addToCart}
+								onBuyNow={openCheckoutWithItem}
+								products={serverProducts}
+							/>
+
+							<Footer />
+						</>
+					}
+				/>
+
+				{/* ===== CATEGORY PAGE (with Navbar + cart handlers) ===== */}
+				<Route
+					path="/category/:slug"
+					element={
+						<>
+							<Navbar
+								onSearch={handleSearch}
+								cartItems={cartItems}
+								onToggleCart={toggleCart}
+								onSetAuthView={setAuthView}
+								onOpenTrackOrder={() => setIsTrackOrderOpen(true)}
+								currentUser={currentUser}
+								onLogout={handleLogout}
+								onOpenMyOrders={() => setIsMyOrdersOpen(true)}
+							/>
+							<CategoryPage
+								onAddToCart={addToCart}
+								onBuyNow={openCheckoutWithItem}
+							/>
+						</>
+					}
+				/>
+				<Route
+					path="/search"
+					element={
+						<SearchPage
+							onAddToCart={addToCart}
+							onBuyNow={openCheckoutWithItem}
 							cartItems={cartItems}
 							onToggleCart={toggleCart}
 							onSetAuthView={setAuthView}
@@ -230,114 +357,110 @@ function App() {
 							onLogout={handleLogout}
 							onOpenMyOrders={() => setIsMyOrdersOpen(true)}
 						/>
-						<Hero />
-						<Categories onCategoryClick={handleCategoryClick} />
-						<Featured
-							searchTerm={searchTerm}
-							onAddToCart={addToCart}
-							onBuyNow={openCheckoutWithItem}
-							products={serverProducts}
-						/>
-						<BestSeller
-							onBuyNow={openCheckoutWithItem}
-							searchTerm={searchTerm}
-							onAddToCart={addToCart}
-							products={serverProducts}
-						/>
-						<Gallery />
-						<NewArrival
-							onBuyNow={openCheckoutWithItem}
-							searchTerm={searchTerm}
-							onAddToCart={addToCart}
-							products={serverProducts}
-						/>
-						<AboutBrand />
-						<TrustSection />
-						<WhyUs />
-						<CategoryProducts
-							activeCategory={activeCategory}
-							scrollSignal={scrollSignal}
-							searchTerm={searchTerm}
-							onAddToCart={addToCart}
-							onBuyNow={openCheckoutWithItem}
-							products={serverProducts}
-						/>
-						<CardPanel
-							cartItems={cartItems}
-							isCartOpen={isCartOpen}
-							onToggleCart={toggleCart}
-							onIncreaseQty={increaseQty}
-							onDecreaseQty={decreaseQty}
-							cartTotal={cartTotal}
-							onOpenCheckout={openCheckoutFromCart}
-						/>
-						<CheckoutModal
-							isCheckoutOpen={isCheckoutOpen}
-							checkoutItems={checkoutItems}
-							onClose={closeCheckout}
-							onOrderComplete={setCompletedOrder}
-							onClearCart={clearCart}
+					}
+				/>
+
+				{/* ===== PRODUCT DETAIL PAGE (with Navbar + cart handlers) ===== */}
+				<Route
+					path="/product/:slug"
+					element={
+						<>
+							<Navbar
+								onSearch={handleSearch}
+								cartItems={cartItems}
+								onToggleCart={toggleCart}
+								onSetAuthView={setAuthView}
+								onOpenTrackOrder={() => setIsTrackOrderOpen(true)}
+								currentUser={currentUser}
+								onLogout={handleLogout}
+								onOpenMyOrders={() => setIsMyOrdersOpen(true)}
+							/>
+							<ProductDetailPage
+								onAddToCart={addToCart}
+								onBuyNow={openCheckoutWithItem}
+							/>
+						</>
+					}
+				/>
+				<Route path="/opay/return" element={<OpayReturnPage />} />
+
+				{/* ===== ACCOUNT PAGE ===== */}
+				<Route
+					path="/account"
+					element={
+						<AccountPage
 							currentUser={currentUser}
 							authToken={authToken}
-							checkoutFromCart={checkoutFromCart}
-						/>
-						<OrderComfirmation
-							order={completedOrder}
-							onClose={() => setCompletedOrder(null)}
-						/>
-						<TrackOrderModal
-							isOpen={isTrackOrderOpen}
-							onClose={() => setIsTrackOrderOpen(false)}
-						/>
-
-						<AuthModal
-							onSetAuthView={setAuthView}
-							onLoginSuccess={handleLoginSuccess}
-							authView={authView}
-						/>
-						<Footer />
-					</>
-				}
-			/>
-			<Route path="/admin/login" element={<AdminLogin />} />
-			<Route
-				path="/admin"
-				element={
-					<AdminRoute>
-						<AdminLayout />
-					</AdminRoute>
-				}
-			>
-				{/* <Route
-					index
-					element={
-						<AdminPlaceholder
-							title="Orders"
-							text="Your stats and orders will appear here."
+							onLogout={handleLogout}
+							onProfileUpdated={handleProfileUpdated}
 						/>
 					}
-				/> */}
-				<Route index element={<AdminOrdersPage />} />
+				/>
 
-				<Route path="users" element={<AdminUsersPage />} />
-				<Route path="orders/:id" element={<AdminOrderDetailPage />} />
-				<Route path="analytics" element={<AdminAnalyticsPage />} />
+				{/* ===== ADMIN LOGIN ===== */}
+				<Route path="/admin/login" element={<AdminLogin />} />
 
-				<Route path="settings" element={<AdminSettingsPage />} />
-				<Route path="*" element={<Navigate to="/admin" replace />} />
-			</Route>
-			<Route
-				path="/account"
-				element={
-					<AccountPage
+				{/* ===== ADMIN PANEL ===== */}
+				<Route
+					path="/admin"
+					element={
+						<AdminRoute>
+							<AdminLayout />
+						</AdminRoute>
+					}
+				>
+					<Route index element={<AdminOrdersPage />} />
+					<Route path="users" element={<AdminUsersPage />} />
+					<Route path="orders/:id" element={<AdminOrderDetailPage />} />
+					<Route path="analytics" element={<AdminAnalyticsPage />} />
+					<Route path="settings" element={<AdminSettingsPage />} />
+					<Route path="products" element={<AdminProductsPage />} />
+					<Route path="products/new" element={<AdminProductFormPage />} />
+					<Route path="products/:id/edit" element={<AdminProductFormPage />} />
+					<Route path="*" element={<Navigate to="/admin" replace />} />
+					<Route path="delivery-fees" element={<AdminDeliveryFeesPage />} />
+				</Route>
+			</Routes>
+
+			{/* ===== GLOBAL MODALS — visible on every storefront page (NOT admin) ===== */}
+			{!location.pathname.startsWith('/admin') && (
+				<>
+					<CardPanel
+						cartItems={cartItems}
+						isCartOpen={isCartOpen}
+						onToggleCart={toggleCart}
+						onIncreaseQty={increaseQty}
+						onDecreaseQty={decreaseQty}
+						cartTotal={cartTotal}
+						onOpenCheckout={openCheckoutFromCart}
+					/>
+					<CheckoutModal
+						isCheckoutOpen={isCheckoutOpen}
+						checkoutItems={checkoutItems}
+						onClose={closeCheckout}
+						onOrderComplete={setCompletedOrder}
+						onClearCart={clearCart}
 						currentUser={currentUser}
 						authToken={authToken}
-						onLogout={handleLogout}
-						onProfileUpdated={handleProfileUpdated}
+						checkoutFromCart={checkoutFromCart}
 					/>
-				}
-			/>
-		</Routes>
+					<OrderComfirmation
+						order={completedOrder}
+						onClose={() => setCompletedOrder(null)}
+					/>
+					<TrackOrderModal
+						isOpen={isTrackOrderOpen}
+						onClose={() => setIsTrackOrderOpen(false)}
+					/>
+					<AuthModal
+						onSetAuthView={setAuthView}
+						onLoginSuccess={handleLoginSuccess}
+						authView={authView}
+					/>
+					<SupportChat />
+				</>
+			)}
+		</>
 	);
 }
 export default App;

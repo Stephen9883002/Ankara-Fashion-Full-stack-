@@ -16,6 +16,7 @@ function AdminLayout() {
 	const ordersActive =
 		location.pathname === '/admin' ||
 		location.pathname.startsWith('/admin/orders');
+	const productsActive = location.pathname.startsWith('/admin/products');
 
 	function closeMenu() {
 		setIsMenuOpen(false);
@@ -52,6 +53,13 @@ function AdminLayout() {
 					<i className="fas fa-bag-shopping"></i> Orders
 				</NavLink>
 				<NavLink
+					to="/admin/products"
+					className={`admin-nav-item ${productsActive ? 'active' : ''}`}
+					onClick={closeMenu}
+				>
+					<i className="fas fa-box-open"></i> Products Control
+				</NavLink>
+				<NavLink
 					to="/admin/users"
 					className="admin-nav-item"
 					onClick={closeMenu}
@@ -64,6 +72,15 @@ function AdminLayout() {
 					onClick={closeMenu}
 				>
 					<i className="fas fa-chart-line"></i> Analytics
+				</NavLink>
+				<NavLink
+					to="/admin/delivery-fees"
+					className={({ isActive }) =>
+						`admin-nav-item ${isActive ? 'active' : ''}`
+					}
+					onClick={closeMenu}
+				>
+					<i className="fas fa-truck"></i> Delivery Fees
 				</NavLink>
 				<NavLink
 					to="/admin/settings"

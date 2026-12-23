@@ -1,0 +1,270 @@
+/* ========== ADMIN DELIVERY FEES ========== */
+
+.df-page {
+	display: flex;
+	flex-direction: column;
+	gap: 1.25rem;
+}
+
+.df-page-head {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-end;
+	gap: 1rem;
+	flex-wrap: wrap;
+}
+
+.df-card {
+	background: #fff;
+	border: 1px solid #eee5d5;
+	border-radius: 12px;
+	padding: 1rem 1.15rem;
+}
+
+.df-edit-card h3 {
+	margin: 0 0 0.75rem;
+	font-size: 1rem;
+	color: #2d2411;
+}
+
+.df-form-row {
+	display: grid;
+	grid-template-columns: 2fr 1fr;
+	gap: 0.75rem;
+}
+
+.df-field {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	margin-bottom: 0.5rem;
+}
+
+.df-field-narrow {
+	max-width: 160px;
+}
+
+.df-field label {
+	font-size: 0.78rem;
+	font-weight: 700;
+	color: #6b4f18;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.df-field input {
+	padding: 0.55rem 0.75rem;
+	border: 1px solid #ddd0b8;
+	border-radius: 8px;
+	font-size: 0.9rem;
+	background: #fdf9f1;
+	outline: none;
+	font-family: inherit;
+}
+
+.df-field input:focus {
+	border-color: #e69b1e;
+	background: #fff;
+}
+
+.df-edit-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 0.5rem;
+	margin-top: 0.75rem;
+}
+
+.df-table-wrap {
+	background: #fff;
+	border: 1px solid #eee5d5;
+	border-radius: 12px;
+	overflow: hidden;
+}
+
+.df-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.9rem;
+}
+
+.df-table thead th {
+	text-align: left;
+	padding: 0.7rem 0.85rem;
+	background: #fdf6e8;
+	color: #6b4f18;
+	font-weight: 600;
+	font-size: 0.78rem;
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+	border-bottom: 1px solid #f0e2c4;
+}
+
+.df-table tbody td {
+	padding: 0.7rem 0.85rem;
+	border-bottom: 1px solid #f5efe2;
+	vertical-align: middle;
+}
+
+.df-table tbody tr:last-child td {
+	border-bottom: none;
+}
+
+.df-zone-name {
+	font-weight: 700;
+	color: #2d2411;
+	font-size: 0.95rem;
+}
+
+.df-zone-desc {
+	font-size: 0.78rem;
+	color: #9a8a6a;
+	margin-top: 2px;
+}
+
+.df-fee {
+	font-size: 1rem;
+	color: #b8760e;
+}
+
+.df-toggle {
+	padding: 0.3rem 0.75rem;
+	border-radius: 999px;
+	border: 1.5px solid #ddd0b8;
+	background: #f5efe2;
+	color: #7a6c4e;
+	font-size: 0.78rem;
+	font-weight: 700;
+	cursor: pointer;
+	transition: all 0.15s;
+	min-width: 80px;
+}
+
+.df-toggle.active {
+	background: #e6f4ea;
+	color: #1e6b3a;
+	border-color: #b7dfc2;
+}
+
+.df-toggle:hover {
+	transform: translateY(-1px);
+}
+
+.df-row-actions {
+	display: flex;
+	gap: 0.35rem;
+}
+
+.df-btn {
+	padding: 0.45rem 0.85rem;
+	border-radius: 8px;
+	border: 1px solid #ddd0b8;
+	background: #fff;
+	color: #4a3d1e;
+	font-size: 0.85rem;
+	font-weight: 600;
+	cursor: pointer;
+	transition: background 0.15s;
+}
+
+.df-btn:hover {
+	background: #fdf6e8;
+}
+
+.df-btn-small {
+	padding: 0.35rem 0.65rem;
+	font-size: 0.78rem;
+}
+
+.df-btn-primary {
+	background: #e69b1e;
+	border-color: #e69b1e;
+	color: #fff;
+	font-weight: 700;
+}
+
+.df-btn-primary:hover {
+	background: #c8850f;
+	border-color: #c8850f;
+}
+
+.df-btn-danger {
+	color: #a12525;
+	border-color: #f0c0c0;
+	background: #fff5f5;
+}
+
+.df-btn-danger:hover {
+	background: #fbe0e0;
+}
+
+.df-inline-edit {
+	background: #fdf9f1;
+	padding: 0.85rem;
+	border-radius: 10px;
+	border: 1px dashed #ddd0b8;
+}
+
+.df-empty {
+	text-align: center;
+	padding: 2rem;
+	color: #8a7a55;
+	background: #fff;
+	border-radius: 12px;
+	border: 1px dashed #ddd0b8;
+}
+
+.df-toast {
+	position: fixed;
+	bottom: 1.5rem;
+	right: 1.5rem;
+	padding: 0.8rem 1.1rem;
+	border-radius: 10px;
+	font-size: 0.9rem;
+	font-weight: 500;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+	z-index: 1000;
+}
+
+.df-toast.success {
+	background: #e6f4ea;
+	color: #1e6b3a;
+	border: 1px solid #b7dfc2;
+}
+
+.df-toast.error {
+	background: #fbe0e0;
+	color: #a12525;
+	border: 1px solid #f0c0c0;
+}
+
+@media (max-width: 600px) {
+	.df-form-row {
+		grid-template-columns: 1fr;
+	}
+
+	.df-field-narrow {
+		max-width: none;
+	}
+
+	.df-table thead {
+		display: none;
+	}
+
+	.df-table tbody td {
+		display: block;
+		width: 100%;
+		border-bottom: 1px solid #f0e6d2;
+		padding: 0.4rem 0.85rem;
+	}
+
+	.df-table tbody td:before {
+		content: attr(data-label);
+		display: inline-block;
+		min-width: 70px;
+		font-weight: 700;
+		color: #6b4f18;
+		font-size: 0.72rem;
+		text-transform: uppercase;
+		letter-spacing: 0.03em;
+	}
+}

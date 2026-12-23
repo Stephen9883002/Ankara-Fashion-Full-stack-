@@ -239,6 +239,31 @@ function AdminOrderDetailPage() {
 							{statusLabel(order.status)}
 						</span>
 					</p>
+					{order.is_pickup && (
+						<span
+							className="order-status-badge"
+							style={{
+								background: '#fdf4e0',
+								color: '#b8760e',
+								marginLeft: '0.5rem',
+							}}
+						>
+							Pickup
+						</span>
+					)}
+
+					{order.is_pod && (
+						<span
+							className="order-status-badge"
+							style={{
+								background: '#fdf4e0',
+								color: '#b8760e',
+								marginLeft: '0.5rem',
+							}}
+						>
+							POD — Cash on Delivery
+						</span>
+					)}
 
 					{nextStatuses.length > 0 ? (
 						<>

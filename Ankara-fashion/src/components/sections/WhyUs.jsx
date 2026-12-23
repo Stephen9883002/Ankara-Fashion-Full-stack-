@@ -1,4 +1,5 @@
 import FeatureCard from './FeatureCard';
+import './why-us.css';
 
 function WhyUs() {
 	return (
@@ -29,4 +30,5 @@ function WhyUs() {
 		</section>
 	);
 }
+
 export default WhyUs;

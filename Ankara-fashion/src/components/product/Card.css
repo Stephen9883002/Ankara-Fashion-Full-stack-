@@ -1,0 +1,360 @@
+/* =========================================================
+   MODERN FASHION PRODUCT CARD (MOBILE + DESKTOP)
+   ========================================================= */
+
+.product-card.rebrand {
+	display: flex;
+	flex-direction: column;
+	background: #ffffff;
+	border-radius: 10px;
+	overflow: hidden;
+	transition: transform 0.25s ease;
+	position: relative;
+	height: 100%;
+}
+
+.product-card.rebrand.is-sold-out {
+	opacity: 0.72;
+}
+
+/* --- Image Wrapper (3:4 Fashion Portrait Ratio) --- */
+.product-image-wrap {
+	position: relative;
+	width: 100%;
+	aspect-ratio: 5 / 6;
+	background-color: #f5f5f4;
+	border-radius: 10px;
+	overflow: hidden;
+	isolation: isolate;
+}
+
+.product-image-wrap.is-clickable {
+	cursor: pointer;
+}
+
+.product-image-wrap img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center top;
+	display: block;
+	transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.product-card.rebrand:hover .product-image-wrap img {
+		transform: scale(1.04);
+	}
+}
+
+.image-fallback {
+	width: 100%;
+	height: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: linear-gradient(145deg, #f3f2ef, #e7e5e0);
+	color: #78716c;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	text-align: center;
+	padding: 12px;
+}
+
+/* --- Small Frosted "Available" Status Pill --- */
+.status-pill {
+	position: absolute;
+	top: 8px;
+	left: 8px;
+	z-index: 2;
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 3px 7px;
+	border-radius: 999px;
+	font-size: 9px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	line-height: 1;
+	background: rgba(255, 255, 255, 0.88);
+	backdrop-filter: blur(6px);
+	-webkit-backdrop-filter: blur(6px);
+	color: #166534;
+	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.status-pill-dot {
+	width: 5px;
+	height: 5px;
+	border-radius: 50%;
+	background-color: #16a34a;
+	flex-shrink: 0;
+}
+
+.status-pill.sold-out {
+	background: rgba(24, 24, 27, 0.85);
+	color: #fafafa;
+}
+
+.status-pill.sold-out .status-pill-dot {
+	background-color: #ef4444;
+}
+
+/* --- Gallery Image Counter --- */
+.gallery-badge {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	z-index: 2;
+	padding: 3px 6px;
+	border-radius: 999px;
+	font-size: 9px;
+	font-weight: 600;
+	letter-spacing: 0.03em;
+	color: #1c1917;
+	background: rgba(255, 255, 255, 0.82);
+	backdrop-filter: blur(6px);
+	-webkit-backdrop-filter: blur(6px);
+}
+
+/* --- Card Content Body --- */
+.product-body {
+	display: flex;
+	flex-direction: column;
+	padding: 10px 2px 8px;
+	gap: 4px;
+	flex: 1;
+}
+
+.product-title {
+	margin: 0;
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.3;
+	color: #18181b;
+	display: -webkit-box;
+	-webkit-line-clamp: 1;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+.product-title.is-clickable {
+	cursor: pointer;
+}
+
+.product-title.is-clickable:hover {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.product-desc {
+	max-width: 100%;
+	margin: 0;
+	font-size: 11.5px;
+	font-weight: 500;
+	line-height: 1.4;
+	color: #3f3f46;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	overflow-wrap: break-word;
+	word-break: break-word;
+	margin-bottom: 8px;
+}
+
+/* --- Price & Stock Inline Row --- */
+.price-stock-row {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 6px;
+	margin-top: 2px;
+	flex-wrap: wrap;
+}
+
+.price-line {
+	display: flex;
+	align-items: baseline;
+	gap: 5px;
+}
+
+.price-now {
+	font-size: 14px;
+	font-weight: 700;
+	color: #09090b;
+	letter-spacing: -0.01em;
+	margin-left: 10px;
+}
+
+.price-was {
+	font-size: 11px;
+	font-weight: 400;
+	color: #a1a1aa;
+	text-decoration: line-through;
+}
+
+.stock-line {
+	font-size: 10.5px;
+	font-weight: 600;
+	letter-spacing: 0.01em;
+}
+
+.stock-line.low {
+	color: #d97706;
+	margin-right: 10px;
+}
+
+.stock-line.in {
+	color: #71717a;
+	margin-right: 10px;
+}
+
+.stock-line.out {
+	color: #dc2626;
+	margin-right: 10px;
+}
+
+/* --- Minimal Size Chips --- */
+.size-preview {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin-top: 3px;
+}
+
+.size-chip {
+	font-size: 10px;
+	font-weight: 500;
+	color: #52525b;
+	background: #fafafa;
+	border: 1px solid #e4e4e7;
+	border-radius: 4px;
+	padding: 1px 5px;
+	line-height: 1.3;
+}
+
+.size-chip.more {
+	border-style: dashed;
+	color: #71717a;
+}
+
+/* --- Sleek Dual Action Buttons --- */
+.product-buttons {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 6px;
+	margin-top: auto;
+	padding-top: 6px;
+}
+
+.product-buttons.single-btn {
+	grid-template-columns: 1fr;
+}
+
+.product-buttons button {
+	height: 32px;
+	border-radius: 6px;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.01em;
+	cursor: pointer;
+	transition: all 0.18s ease;
+	white-space: nowrap;
+	padding: 0 8px;
+}
+
+/* Secondary: Clean Outline */
+.add-to-cart-btn {
+	background: #ffffff;
+	color: #18181b;
+	border: 1px solid #d4d4d8;
+}
+
+.add-to-cart-btn:hover:not(:disabled) {
+	border-color: #18181b;
+	background: #fafafa;
+}
+
+/* Primary: Brand Gold/Black Contrast */
+.buy-now-btn {
+	background: #18181b;
+	color: #ffffff;
+	border: 1px solid #18181b;
+}
+
+.buy-now-btn:hover:not(:disabled) {
+	background: #eab308;
+	border-color: #eab308;
+	color: #18181b;
+}
+
+.product-buttons button:active:not(:disabled) {
+	transform: scale(0.97);
+}
+
+.product-buttons button:disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+
+/* =========================================================
+   DESKTOP REFINEMENTS (>= 768px)
+   ========================================================= */
+@media (min-width: 768px) {
+	.status-pill {
+		top: 10px;
+		left: 10px;
+		padding: 4px 9px;
+		font-size: 10px;
+	}
+
+	.gallery-badge {
+		top: 10px;
+		right: 10px;
+		font-size: 10px;
+		padding: 3px 8px;
+	}
+
+	.product-body {
+		display: flex;
+		flex-direction: column;
+		padding: 10px 2px 8px;
+		gap: 5px;
+		flex: 1;
+		min-width: 0;
+	}
+
+	.product-title {
+		font-size: 14.5px;
+	}
+
+	.price-now {
+		font-size: 15px;
+	}
+
+	.stock-line {
+		font-size: 11.5px;
+	}
+
+	.product-buttons {
+		gap: 8px;
+		padding-top: 8px;
+	}
+
+	.product-buttons button {
+		height: 36px;
+		font-size: 12px;
+	}
+	.stock-line.in {
+		color: #71717a;
+		margin-right: 15px;
+	}
+	.stock-line.out {
+		margin-right: 15px;
+	}
+}

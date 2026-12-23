@@ -1,302 +1,533 @@
 /* ==========================================================================
-   Ankara Fashion - Auth Modal - Clean Final
+   ANKARA FASHION — FLUTTER NATIVE STYLE AUTH MODAL (STANDALONE)
    ========================================================================== */
 
-.ankara-auth-overlay-backdrop {
+.am-overlay {
 	position: fixed;
 	inset: 0;
-	width: 100vw;
-	height: 100vh;
-	background: rgba(0, 0, 0, 0.65);
-	backdrop-filter: blur(4px);
-	display: flex;
+	background: rgba(15, 15, 18, 0.65);
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+	display: none;
 	align-items: center;
 	justify-content: center;
-	padding: 1.5rem;
-	overflow-y: auto;
-	z-index: 9999;
+	padding: 1.25rem;
+	z-index: 999999;
+	box-sizing: border-box;
 }
 
-.ankara-auth-modal-card {
-	background: #ffffff;
-	border-radius: 16px;
-	width: 100%;
-	max-width: 460px;
-	max-height: none;
-	height: auto;
-	overflow-y: visible;
-	padding-bottom: 2.5rem;
-	margin: 2rem auto;
-	box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
-	animation: ankaraAuthSlideUp 0.25s ease-out;
-}
-
-.ankara-auth-dismiss-row {
+.am-overlay.am-open {
 	display: flex;
-	justify-content: flex-end;
-	padding: 1rem 1.25rem 0;
 }
 
-.ankara-auth-close-trigger {
-	background: #f1f5f9;
-	border: none;
+/* --- Elevated Card Surface --- */
+.am-card {
+	background: #ffffff;
+	border-radius: 28px;
+	width: 100%;
+	max-width: 920px;
+	max-height: 92vh;
+	overflow: hidden;
+	display: grid;
+	grid-template-columns: 0.92fr 1.08fr;
+	box-shadow:
+		0 24px 64px -12px rgba(0, 0, 0, 0.35),
+		0 0 0 1px rgba(0, 0, 0, 0.05);
+	animation: am-flutter-pop 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes am-flutter-pop {
+	from {
+		opacity: 0;
+		transform: translateY(16px) scale(0.97);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
+
+/* --- Desktop Editorial Left Panel --- */
+.am-side {
+	position: relative;
+	background-size: cover;
+	background-position: center top;
+	background-repeat: no-repeat;
+	min-height: 580px;
+	display: flex;
+	align-items: flex-end;
+	overflow: hidden;
+}
+
+.am-side-overlay {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(
+		180deg,
+		rgba(15, 15, 18, 0.05) 0%,
+		rgba(15, 15, 18, 0.3) 50%,
+		rgba(15, 15, 18, 0.88) 100%
+	);
+	pointer-events: none;
+	z-index: 1;
+}
+
+.am-side-content {
+	position: relative;
+	z-index: 2;
+	padding: 2.25rem;
+	color: #ffffff;
+	display: flex;
+	flex-direction: column;
+	gap: 0.6rem;
+}
+
+.am-side-pill {
+	align-self: flex-start;
+	padding: 4px 11px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.16);
+	backdrop-filter: blur(8px);
+	-webkit-backdrop-filter: blur(8px);
+	border: 1px solid rgba(255, 255, 255, 0.25);
+	font-size: 0.68rem;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: #ffd75e;
+}
+
+.am-side-brand {
+	font-family: 'Georgia', 'Times New Roman', serif;
+	font-size: 2.4rem;
+	font-weight: 700;
+	color: #ffffff;
+	line-height: 1.05;
+}
+
+.am-side-tagline {
+	font-size: 1.08rem;
+	font-weight: 600;
+	color: #ffd75e;
+}
+
+.am-side-sub {
+	font-size: 0.84rem;
+	color: rgba(255, 255, 255, 0.84);
+	line-height: 1.5;
+	max-width: 300px;
+}
+
+/* --- Right Form Container --- */
+.am-form {
+	padding: 1.75rem 2.4rem 2.25rem;
+	overflow-y: auto;
+	max-height: 92vh;
+	display: flex;
+	flex-direction: column;
+	background: #ffffff;
+	position: relative;
+	z-index: 2;
+	box-sizing: border-box;
+}
+
+/* Top Bar */
+.am-topbar {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	margin-bottom: 0.75rem;
+}
+
+.am-mobile-brand {
+	display: none;
+	font-family: 'Georgia', 'Times New Roman', serif;
+	font-size: 1.25rem;
+	font-weight: 700;
+	color: #111827;
+	letter-spacing: -0.01em;
+}
+
+.am-close-btn {
 	width: 36px;
 	height: 36px;
 	border-radius: 50%;
-	font-size: 22px;
+	border: none;
+	background: #f3f4f6;
+	color: #111827;
+	font-size: 1.35rem;
 	line-height: 1;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
 	cursor: pointer;
-	color: #334155;
-	transition: all 0.2s;
-}
-.ankara-auth-close-trigger:hover {
-	background: #e2e8f0;
-	color: #0f172a;
+	transition:
+		background-color 0.16s ease,
+		transform 0.14s ease;
 }
 
-/* Panels */
-.ankara-auth-form-panel {
-	padding: 0.5rem 2.2rem 2rem;
-}
-.ankara-auth-form-panel.is-hidden-view {
-	display: none;
-}
-.ankara-auth-form-panel h2 {
-	font-size: 1.6rem;
-	font-weight: 800;
-	margin: 0 0 0.35rem;
-	text-align: center;
-	letter-spacing: -0.3px;
-	color: #0f172a;
-}
-.ankara-auth-form-panel p {
-	color: #64748b;
-	font-size: 0.95rem;
-	margin: 0 0 1.5rem;
-	text-align: center;
+.am-close-btn:hover {
+	background: #e5e7eb;
 }
 
-/* Form */
-.ankara-auth-form-group {
+.am-close-btn:active {
+	transform: scale(0.92);
+}
+
+/* --- Flutter Cupertino/Material Segmented Switcher --- */
+.am-segmented {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	background: #f3f4f6;
+	padding: 4px;
+	border-radius: 14px;
+	margin-bottom: 1.35rem;
+	gap: 4px;
+}
+
+.am-seg-btn {
+	height: 38px;
+	border: none;
+	border-radius: 11px;
+	background: transparent;
+	color: #6b7280;
+	font-size: 0.85rem;
+	font-weight: 600;
+	cursor: pointer;
+	transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.am-seg-btn.active {
+	background: #ffffff;
+	color: #111827;
+	font-weight: 700;
+	box-shadow:
+		0 2px 6px rgba(0, 0, 0, 0.08),
+		0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+/* --- Panel & Headings --- */
+.am-panel {
 	display: flex;
 	flex-direction: column;
-	gap: 1rem;
 }
 
-.ankara-auth-form-group input[type='text'],
-.ankara-auth-form-group input[type='email'] {
+.am-title {
+	font-size: 1.55rem;
+	font-weight: 800;
+	color: #111827;
+	margin: 0 0 0.25rem;
+	letter-spacing: -0.02em;
+}
+
+.am-subtitle {
+	font-size: 0.86rem;
+	color: #6b7280;
+	margin: 0 0 1.25rem;
+	line-height: 1.4;
+}
+
+/* --- Form Fields --- */
+.am-form-group {
+	display: flex;
+	flex-direction: column;
+	gap: 0.9rem;
+}
+
+.am-field {
+	display: flex;
+	flex-direction: column;
+	gap: 0.35rem;
+}
+
+.am-label {
+	font-size: 0.76rem;
+	font-weight: 600;
+	color: #374151;
+	letter-spacing: 0.01em;
+}
+
+/* Flutter Filled Surface TextFields */
+.am-input,
+.am-form .ankara-auth-password-input {
 	width: 100%;
-	padding: 0.9rem 1.1rem;
-	border: 1px solid #cbd5e1;
-	border-radius: 10px;
+	height: 48px;
+	padding: 0 1rem;
+	border: 1.5px solid transparent;
+	border-radius: 14px;
 	font-size: 0.95rem;
-	color: #1e293b;
+	color: #111827;
+	background: #f3f4f6;
 	outline: none;
-	background: #fff;
-	transition: all 0.2s;
 	box-sizing: border-box;
-}
-.ankara-auth-form-group input:focus {
-	border-color: #0f172a;
-	box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08);
+	transition:
+		background-color 0.18s ease,
+		border-color 0.18s ease,
+		box-shadow 0.18s ease;
+	font-family: inherit;
 }
 
-/* Password Field - THIS WAS YOUR MAIN BUG */
-.ankara-auth-password-wrapper {
+.am-form .ankara-auth-password-input {
+	padding-right: 2.85rem;
+}
+
+.am-input:hover,
+.am-form .ankara-auth-password-input:hover {
+	background: #ebedf0;
+}
+
+.am-input:focus,
+.am-form .ankara-auth-password-input:focus {
+	background: #ffffff;
+	border-color: #e6a900;
+	box-shadow: 0 0 0 3.5px rgba(230, 169, 0, 0.2);
+}
+
+.am-input::placeholder,
+.am-form .ankara-auth-password-input::placeholder {
+	color: #9ca3af;
+}
+
+/* Password Eye Button */
+.am-form .ankara-auth-password-wrapper {
 	position: relative;
 	width: 100%;
 }
-.ankara-auth-password-input {
-	width: 100%;
-	padding: 0.9rem 2.75rem 0.9rem 1.1rem;
-	border: 1px solid #cbd5e1;
-	border-radius: 10px;
-	font-size: 0.95rem;
-	color: #1e293b;
-	outline: none;
-	background: #fff;
-	transition: all 0.2s;
-	box-sizing: border-box;
-}
-.ankara-auth-password-input:focus {
-	border-color: #0f172a;
-	box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08);
-}
-.ankara-auth-password-toggle {
+
+.am-form .ankara-auth-password-toggle {
 	position: absolute;
-	right: 10px;
+	right: 0.85rem;
 	top: 50%;
 	transform: translateY(-50%);
 	background: transparent;
 	border: none;
-	color: #64748b;
+	padding: 0.3rem;
 	cursor: pointer;
-	font-size: 1rem;
-	padding: 6px;
+	color: #6b7280;
 	display: flex;
 	align-items: center;
 	justify-content: center;
-}
-.ankara-auth-password-toggle:hover {
-	color: #0f172a;
+	z-index: 3;
 }
 
-/* Button */
-.ankara-auth-submit-btn {
-	width: 100%;
-	padding: 0.95rem;
-	background: #c98a3d;
-	color: #fff;
-	border: none;
-	border-radius: 10px;
-	font-weight: 700;
-	font-size: 1rem;
-	cursor: pointer;
-	margin-top: 0.5rem;
-	transition: all 0.2s;
-	box-shadow: 0 4px 12px rgba(201, 138, 61, 0.2);
-}
-.ankara-auth-submit-btn:hover:not(:disabled) {
-	background: #0f172a;
-}
-.ankara-auth-submit-btn:disabled {
-	background: #94a3b8;
-	cursor: not-allowed;
-	box-shadow: none;
+.am-form .ankara-auth-password-toggle:hover {
+	color: #111827;
 }
 
-/* Meter */
-.ankara-password-meter-box {
-	margin-top: -0.3rem;
+/* --- Password Strength --- */
+.am-strength {
 	display: flex;
-	flex-direction: column;
-	gap: 0.4rem;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.65rem;
+	margin-top: 0.25rem;
 }
-.ankara-meter-bar-track {
+
+.am-strength-bar {
 	display: flex;
-	gap: 0.35rem;
-}
-.ankara-meter-segment-block {
-	height: 4px;
+	gap: 4px;
 	flex: 1;
-	background: #e2e8f0;
-	border-radius: 10px;
-	transition: background 0.25s;
 }
-.ankara-meter-segment-block.level-1 {
+
+.am-strength-seg {
+	flex: 1;
+	height: 4px;
+	background: #e5e7eb;
+	border-radius: 999px;
+	transition: background-color 0.2s ease;
+}
+
+.am-strength-seg.active.lvl-1 {
 	background: #ef4444;
 }
-.ankara-meter-segment-block.level-2 {
-	background: #f97316;
+.am-strength-seg.active.lvl-2,
+.am-strength-seg.active.lvl-3 {
+	background: #f59e0b;
 }
-.ankara-meter-segment-block.level-3 {
-	background: #eab308;
-}
-.ankara-meter-segment-block.level-4 {
-	background: #22c55e;
-}
-.ankara-meter-label-caption {
-	font-size: 0.8rem;
-	font-weight: 600;
-	color: #475569;
+.am-strength-seg.active.lvl-4,
+.am-strength-seg.active.lvl-5 {
+	background: #16a34a;
 }
 
-/* Hints & Alerts */
-.ankara-auth-hint-text {
-	font-size: 0.8rem;
-	color: #64748b;
-	margin-top: -0.3rem;
+.am-strength-label {
+	font-size: 0.72rem;
+	font-weight: 600;
+	color: #4b5563;
+	white-space: nowrap;
 }
-.ankara-auth-field-error-alert {
-	font-size: 0.8rem;
+
+.am-hint {
+	font-size: 0.74rem;
+	color: #6b7280;
+	margin-top: 0.15rem;
+}
+
+.am-field-error {
+	font-size: 0.75rem;
 	color: #dc2626;
 	font-weight: 600;
-	margin-top: -0.3rem;
-}
-.ankara-auth-global-error-panel {
-	margin: 0 2.2rem 1rem;
-	padding: 0.75rem 1rem;
-	background: #fef2f2;
-	border-left: 4px solid #dc2626;
-	color: #991b1b;
-	font-size: 0.875rem;
-	font-weight: 600;
-	border-radius: 6px;
-}
-.ankara-auth-global-notice-panel {
-	margin: 0 2.2rem 1rem;
-	padding: 0.75rem 1rem;
-	background: #eff6ff;
-	border-left: 4px solid #2563eb;
-	color: #1e40af;
-	font-size: 0.875rem;
-	font-weight: 600;
-	border-radius: 6px;
+	margin-top: 0.15rem;
 }
 
-/* Utils */
-.ankara-auth-utility-row {
+/* --- Checkbox --- */
+.am-checkbox {
 	display: flex;
 	align-items: center;
-	margin: 0.2rem 0;
-}
-.ankara-auth-checkbox-label {
-	display: flex;
-	align-items: center;
-	gap: 8px;
+	gap: 0.55rem;
+	font-size: 0.85rem;
+	font-weight: 500;
+	color: #374151;
 	cursor: pointer;
-	font-size: 0.7rem;
-	color: #475569;
-}
-.ankara-auth-checkbox-label input {
-	width: 16px;
-	height: 16px;
-	accent-color: #c98a3d;
-}
-.ankara-auth-checkbox-label span {
-	font-size: 12px;
+	user-select: none;
 }
 
-.ankara-auth-footer-toggle-prompt {
-	text-align: center;
-	margin-top: 1.5rem;
-	font-size: 0.9rem;
-	color: #475569;
+.am-checkbox input {
+	width: 17px;
+	height: 17px;
+	accent-color: #111827;
+	cursor: pointer;
 }
-.ankara-auth-inline-link-btn {
+
+/* --- Flutter Elevated Primary Button --- */
+.am-submit {
+	position: relative;
+	z-index: 3;
+	pointer-events: auto;
+	margin-top: 0.35rem;
+	width: 100%;
+	height: 50px;
+	border-radius: 14px;
+	border: none;
+	background: #111827;
+	color: #ffffff;
+	font-size: 0.95rem;
+	font-weight: 700;
+	letter-spacing: 0.01em;
+	cursor: pointer;
+	box-shadow: 0 8px 20px -4px rgba(17, 24, 39, 0.28);
+	transition:
+		background-color 0.2s ease,
+		color 0.2s ease,
+		transform 0.12s ease,
+		box-shadow 0.2s ease;
+}
+
+.am-submit:hover:not(:disabled) {
+	background: #e6a900;
+	color: #111827;
+	box-shadow: 0 10px 24px -4px rgba(230, 169, 0, 0.42);
+}
+
+.am-submit:active:not(:disabled) {
+	transform: scale(0.985);
+}
+
+.am-submit:disabled {
+	opacity: 0.55;
+	cursor: not-allowed;
+}
+
+/* --- Footer Switch Link --- */
+.am-switch {
+	font-size: 0.85rem;
+	color: #6b7280;
+	text-align: center;
+	margin: 1.25rem 0 0;
+}
+
+.am-link {
 	background: transparent;
 	border: none;
-	color: #c98a3d;
+	color: #111827;
 	font-weight: 700;
 	cursor: pointer;
-	text-decoration: underline;
 	padding: 0;
+	text-decoration: underline;
+	text-underline-offset: 3px;
 	font-size: inherit;
 }
-.ankara-auth-inline-link-btn:hover {
-	color: #0f172a;
+
+.am-link:hover {
+	color: #b8760e;
 }
 
-@keyframes ankaraAuthSlideUp {
-	from {
-		opacity: 0;
-		transform: translateY(12px);
-	}
-	to {
-		opacity: 1;
-		transform: translateY(0);
-	}
+/* --- Feedback Banners --- */
+.am-error {
+	background: #fef2f2;
+	color: #b91c1c;
+	padding: 0.7rem 0.9rem;
+	border-radius: 12px;
+	font-size: 0.82rem;
+	font-weight: 600;
+	border: 1px solid #fecaca;
+	margin-bottom: 1rem;
 }
 
-@media (max-width: 480px) {
-	m .ankara-auth-overlay-backdrop {
-		padding: 1rem;
+.am-notice {
+	background: #f0fdf4;
+	color: #15803d;
+	padding: 0.7rem 0.9rem;
+	border-radius: 12px;
+	font-size: 0.82rem;
+	font-weight: 600;
+	border: 1px solid #bbf7d0;
+	margin-bottom: 1rem;
+}
+
+/* ==========================================================================
+   MOBILE VIEW (<= 800px — BANNER COMPLETELY REMOVED)
+   ========================================================================== */
+@media (max-width: 800px) {
+	.am-overlay {
+		padding: 0;
+		align-items: stretch;
+		background: #ffffff;
+		backdrop-filter: none;
 	}
-	.ankara-auth-form-panel {
-		padding: 0.5rem 1.5rem 1.75rem;
+
+	.am-card {
+		border-radius: 0;
+		grid-template-columns: 1fr;
+		grid-template-rows: 1fr;
+		max-height: 100dvh;
+		height: 100dvh;
+		max-width: none;
+		box-shadow: none;
 	}
-	.ankara-auth-global-error-panel,
-	.ankara-auth-global-notice-panel {
-		margin: 0 1.5rem 1rem;
+
+	.am-side {
+		display: none !important;
+	}
+
+	.am-form {
+		padding: 1.15rem 1.35rem 2rem;
+		max-height: 100dvh;
+		justify-content: flex-start;
+	}
+
+	.am-topbar {
+		justify-content: space-between;
+		margin-bottom: 1.1rem;
+		padding-bottom: 0.7rem;
+		border-bottom: 1px solid #f3f4f6;
+	}
+
+	.am-mobile-brand {
+		display: inline-block;
+	}
+
+	.am-title {
+		font-size: 1.45rem;
+	}
+
+	.am-subtitle {
+		font-size: 0.84rem;
+		margin-bottom: 1.1rem;
+	}
+
+	.am-input,
+	.am-form .ankara-auth-password-input {
+		height: 48px;
+		font-size: 16px;
 	}
 }

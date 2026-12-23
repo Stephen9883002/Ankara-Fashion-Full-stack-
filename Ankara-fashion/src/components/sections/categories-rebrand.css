@@ -1,0 +1,366 @@
+/* ==========================================================================
+   ANKARA FASHION — REBRANDED SHOP CATEGORIES (SCOPED)
+   ========================================================================== */
+
+.categories.ankara-categories-rebrand {
+	width: 100%;
+	max-width: 1380px;
+	margin: 0 auto;
+	padding: 44px 24px 52px;
+	box-sizing: border-box;
+	font-family: inherit;
+}
+
+/* Section Header */
+.categories.ankara-categories-rebrand .section-title {
+	text-align: center;
+	max-width: 560px;
+	margin: 0 auto 32px;
+}
+
+.categories.ankara-categories-rebrand .ankara-cat-eyebrow {
+	display: inline-block;
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: #b8760e;
+	margin-bottom: 8px;
+}
+
+.categories.ankara-categories-rebrand .section-title h2 {
+	margin: 0 0 8px;
+	font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+	font-weight: 800;
+	line-height: 1.18;
+	letter-spacing: -0.02em;
+	color: #1a1a1a;
+}
+
+.categories.ankara-categories-rebrand .section-title p {
+	margin: 0;
+	font-size: 0.95rem;
+	line-height: 1.5;
+	color: #6b5d3e;
+}
+
+/* --------------------------------------------------------------------------
+   DESKTOP GRID (4 Columns, Balanced 7th Card Span)
+   -------------------------------------------------------------------------- */
+.categories.ankara-categories-rebrand .category-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 23px;
+	width: 100%;
+}
+
+/* Editorial Lookbook Card */
+.categories.ankara-categories-rebrand .category-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	aspect-ratio: 3 / 4;
+	border-radius: 18px;
+	overflow: hidden;
+	background-color: #f5f2ed;
+	border: 1px solid #e8e0d0;
+	padding: 0;
+	margin: 0;
+	cursor: pointer;
+	user-select: none;
+	-webkit-tap-highlight-color: transparent;
+	box-shadow: 0 6px 20px rgba(26, 26, 26, 0.06);
+	transition:
+		transform 0.25s ease,
+		box-shadow 0.25s ease,
+		border-color 0.25s ease;
+}
+
+.categories.ankara-categories-rebrand .category-card:focus {
+	outline: none;
+}
+
+.categories.ankara-categories-rebrand .category-card:focus-visible {
+	box-shadow: 0 0 0 3px #e6a900;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.categories.ankara-categories-rebrand .category-card:hover {
+		transform: translateY(-4px);
+		border-color: #e6a900;
+		box-shadow: 0 16px 34px rgba(26, 26, 26, 0.14);
+	}
+
+	.categories.ankara-categories-rebrand .category-card:hover img {
+		transform: scale(1.06);
+	}
+
+	.categories.ankara-categories-rebrand
+		.category-card:hover
+		.category-card-cta {
+		background-color: #e6a900;
+		color: #1a1a1a;
+		border-color: #e6a900;
+	}
+}
+
+/* Image & Gradient Scrim */
+.categories.ankara-categories-rebrand .category-card-media {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+}
+
+.categories.ankara-categories-rebrand .category-card-media img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center top;
+	transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.categories.ankara-categories-rebrand .category-card-scrim {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(
+		180deg,
+		rgba(26, 26, 26, 0) 42%,
+		rgba(26, 26, 26, 0.55) 74%,
+		rgba(26, 26, 26, 0.88) 100%
+	);
+	pointer-events: none;
+}
+
+/* Bottom Overlay Text & Action Pill */
+.categories.ankara-categories-rebrand .category-card-overlay {
+	position: relative;
+	z-index: 2;
+	padding: 20px;
+	width: 100%;
+	box-sizing: border-box;
+}
+
+.categories.ankara-categories-rebrand .category-card-text {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+}
+
+.categories.ankara-categories-rebrand .category-card-text h3 {
+	margin: 0;
+	font-size: 1.15rem;
+	font-weight: 800;
+	line-height: 1.2;
+	color: #ffffff;
+	letter-spacing: -0.01em;
+	text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.categories.ankara-categories-rebrand .category-card-cta {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 6px 12px;
+	border-radius: 999px;
+	background-color: rgba(255, 255, 255, 0.16);
+	backdrop-filter: blur(8px);
+	-webkit-backdrop-filter: blur(8px);
+	border: 1px solid rgba(255, 255, 255, 0.28);
+	color: #ffffff;
+	font-size: 0.74rem;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+	white-space: nowrap;
+	flex-shrink: 0;
+	transition:
+		background-color 0.2s ease,
+		color 0.2s ease,
+		border-color 0.2s ease;
+}
+
+.categories.ankara-categories-rebrand .category-card-cta .material-icons-sharp {
+	font-size: 15px;
+}
+
+/* Balance 7th card on 4-column desktop so last row feels intentional */
+@media (min-width: 961px) {
+	.categories.ankara-categories-rebrand .category-card:nth-child(7):last-child {
+		grid-column: span 2;
+		aspect-ratio: auto;
+	}
+}
+
+/* --------------------------------------------------------------------------
+   TABLET BREAKPOINT (641px - 960px — 3 Columns)
+   -------------------------------------------------------------------------- */
+@media (max-width: 960px) and (min-width: 641px) {
+	.categories.ankara-categories-rebrand {
+		padding: 36px 18px 44px;
+	}
+
+	.categories.ankara-categories-rebrand .category-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 14px;
+	}
+}
+
+/* --------------------------------------------------------------------------
+   MOBILE BREAKPOINT (<= 640px — CRISP 2-COLUMN SQUARE LOOKBOOK GRID)
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   MOBILE BREAKPOINT (<= 640px — SLEEK EDITORIAL 2-COLUMN LOOKBOOK)
+   -------------------------------------------------------------------------- */
+@media (max-width: 640px) {
+	.categories.ankara-categories-rebrand {
+		padding: 24px 12px 34px;
+	}
+
+	.categories.ankara-categories-rebrand .section-title {
+		margin-bottom: 18px;
+	}
+
+	.categories.ankara-categories-rebrand .ankara-cat-eyebrow {
+		font-size: 0.65rem;
+		letter-spacing: 0.14em;
+		margin-bottom: 4px;
+	}
+
+	.categories.ankara-categories-rebrand .section-title h2 {
+		font-size: 1.4rem;
+		margin-bottom: 4px;
+	}
+
+	.categories.ankara-categories-rebrand .section-title p {
+		font-size: 0.82rem;
+	}
+
+	.categories.ankara-categories-rebrand .category-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 10px;
+	}
+
+	.categories.ankara-categories-rebrand .category-card {
+		aspect-ratio: 3 / 4;
+		border-radius: 14px;
+		box-shadow: 0 4px 14px rgba(26, 26, 26, 0.08);
+	}
+
+	/* Smoother bottom gradient so white text stays crisp without darkening the whole photo */
+	.categories.ankara-categories-rebrand .category-card-scrim {
+		background: linear-gradient(
+			180deg,
+			rgba(18, 18, 18, 0) 50%,
+			rgba(18, 18, 18, 0.45) 78%,
+			rgba(18, 18, 18, 0.85) 100%
+		);
+	}
+
+	.categories.ankara-categories-rebrand .category-card-overlay {
+		padding: 11px;
+	}
+
+	/* Keep title and action pill aligned horizontally like desktop */
+	.categories.ankara-categories-rebrand .category-card-text {
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		gap: 6px;
+	}
+
+	.categories.ankara-categories-rebrand .category-card-text h3 {
+		font-size: 0.92rem;
+		font-weight: 700;
+		line-height: 1.15;
+		letter-spacing: -0.01em;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	/* Frosted glass micro-pill instead of cramped yellow button */
+	.categories.ankara-categories-rebrand .category-card-cta {
+		width: 26px;
+		height: 26px;
+		padding: 0;
+		justify-content: center;
+		border-radius: 50%;
+		font-size: 0;
+		gap: 0;
+		background-color: rgba(255, 255, 255, 0.2);
+		backdrop-filter: blur(8px);
+		border: 1px solid rgba(255, 255, 255, 0.35);
+		color: #ffffff;
+	}
+
+	.categories.ankara-categories-rebrand
+		.category-card:active
+		.category-card-cta {
+		background-color: #e6a900;
+		border-color: #e6a900;
+		color: #1a1a1a;
+	}
+
+	.categories.ankara-categories-rebrand
+		.category-card-cta
+		.material-icons-sharp {
+		font-size: 13px;
+		line-height: 1;
+	}
+
+	/* Featured full-width banner card for an odd last category */
+	.categories.ankara-categories-rebrand
+		.category-card:last-child:nth-child(odd) {
+		grid-column: 1 / -1;
+		aspect-ratio: 16 / 9;
+	}
+
+	.categories.ankara-categories-rebrand
+		.category-card:last-child:nth-child(odd)
+		.category-card-overlay {
+		padding: 14px 16px;
+	}
+
+	.categories.ankara-categories-rebrand
+		.category-card:last-child:nth-child(odd)
+		.category-card-text
+		h3 {
+		font-size: 1.12rem;
+	}
+
+	.categories.ankara-categories-rebrand
+		.category-card:last-child:nth-child(odd)
+		.category-card-cta {
+		width: auto;
+		height: auto;
+		border-radius: 999px;
+		padding: 6px 12px;
+		font-size: 0.74rem;
+		background-color: #e6a900;
+		border-color: #e6a900;
+		color: #1a1a1a;
+	}
+}
+
+/* Ultra-compact phones (320px - 360px) */
+@media (max-width: 360px) {
+	.categories.ankara-categories-rebrand {
+		padding: 24px 10px 32px;
+	}
+
+	.categories.ankara-categories-rebrand .category-grid {
+		gap: 9px;
+	}
+
+	.categories.ankara-categories-rebrand .category-card-overlay {
+		padding: 10px;
+	}
+
+	.categories.ankara-categories-rebrand .category-card-text h3 {
+		font-size: 0.88rem;
+	}
+}

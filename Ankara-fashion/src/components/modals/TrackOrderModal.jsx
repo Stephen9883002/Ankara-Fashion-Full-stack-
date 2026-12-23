@@ -145,7 +145,7 @@ function TrackOrderModal(props) {
 									<div className="summary-field">
 										<span className="field-title">Est. Delivery</span>
 										<span className="field-value highlight-delivery">
-											3-5 business days
+											48 hours
 										</span>
 									</div>
 								</div>
