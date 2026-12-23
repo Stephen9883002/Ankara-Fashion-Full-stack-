@@ -40,7 +40,7 @@ const checkoutLimiter = makeLimiter({
 });
 
 const passwordLimiter = makeLimiter({
-	windowsMs: 15 * 60 * 1000,
+	windowMs: 15 * 60 * 1000,
 	limit: 10,
 	skipSuccessfulRequests: true,
 	message: 'Too many failed attempts. Please wait 15 minutes and try again',
