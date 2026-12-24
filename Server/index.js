@@ -20,6 +20,7 @@ const {
 	checkoutLimiter,
 	passwordLimiter,
 } = require('./rateLimiters');
+const failedAttempts = new Map();
 
 const REVENUE_STATUSES = ['paid', 'processing', 'shipped', 'delivered'];
 const EDITABLE_STATUSES = ['pending', 'paid', 'needs_attention', 'processing'];
@@ -28,12 +29,36 @@ const { generateOrderNumber, normalizeOrderNumber } = require('./orderNumber');
 
 app.use(
 	cors({
-		origin: ['http://localhost:5173', 'http://localhost:3000'],
+		origin: [
+			'http://localhost:5173',
+			'http://localhost:3000',
+			'https://kwik-fashiondev.vercel.app',
+			'https://kwik-fashion-dev-git-main-stephen-9fc6.vercel.app',
+		],
 		credentials: true,
 		allowedHeaders: ['Content-Type', 'Authorization'],
 		methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+		optionsSuccessStatus: 200,
 	}),
 );
+
+// Block common sensitive file paths
+app.use((req, res, next) => {
+	const path = req.path.toLowerCase();
+	const blocked = [
+		'.env',
+		'.git',
+		'package.json',
+		'package-lock',
+		'backup',
+		'.sql',
+		'server.js',
+	];
+	if (blocked.some((p) => path.includes(p))) {
+		return res.status(404).send('Not found');
+	}
+	next();
+});
 
 app.use(
 	express.json({
@@ -101,16 +126,22 @@ function optionalAuth(req, res, next) {
 	next();
 }
 app.post('/admin/login', loginLimiter, async (req, res) => {
+	const { password } = req.body;
+	const email = String(req.body.email || '')
+		.trim()
+		.toLowerCase();
+
+	if (!email || typeof password !== 'string' || !password) {
+		return res.status(400).json({ error: 'Email and password are required' });
+	}
+
+	if (isLocked(email)) {
+		return res.status(429).json({
+			error: 'Too many failed attempts. Please wait 15 minutes and try again.',
+		});
+	}
+
 	try {
-		const { password } = req.body;
-		const email = String(req.body.email || '')
-			.trim()
-			.toLowerCase();
-
-		if (!email || typeof password !== 'string' || !password) {
-			return res.status(400).json({ error: 'Email and password are required' });
-		}
-
 		const result = await pool.query('SELECT * FROM users WHERE email = $1', [
 			email,
 		]);
@@ -147,6 +178,17 @@ app.post('/admin/login', loginLimiter, async (req, res) => {
 			error: 'Something went wrong in the server, refresh the page and retry',
 		});
 	}
+});
+// Security headers
+app.use((req, res, next) => {
+	res.setHeader('X-Content-Type-Options', 'nosniff');
+	res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+	res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+	res.setHeader(
+		'Permissions-Policy',
+		'geolocation=(), microphone=(), camera=()',
+	);
+	next();
 });
 
 app.get('/admin/email-stats', requireAuth, requireAdmin, async (req, res) => {
@@ -285,7 +327,31 @@ async function markOrderPaid(orderId) {
 						"UPDATE orders SET status = 'needs_attention' WHERE id = $1 AND status = 'pending' RETURNING *",
 						[orderId],
 					);
-					return { order: flagged.rows[0] || order, needsAttention: true };
+					const flaggedOrder = flagged.rows[0] || order;
+
+					// Send urgent alert to admin — customer paid but stock unavailable
+					(async () => {
+						try {
+							const mailer = require('./mailer');
+							await mailer.sendEmail({
+								to: { email: process.env.SUPPORT_ADMIN_EMAIL, name: 'Admin' },
+								subject: `🚨 URGENT: Order #${orderId} paid but stock failed — needs refund`,
+								htmlContent: `
+                    <h2>URGENT: Stock Failed After Payment</h2>
+                    <p>Customer paid for order <strong>#${orderId}</strong> (${flaggedOrder.order_number}) 
+                    but an item is out of stock. The order is marked <code>needs_attention</code>.</p>
+                    <p><strong>Customer:</strong> ${flaggedOrder.full_name} — ${flaggedOrder.email}</p>
+                    <p><strong>Total paid:</strong> ₦${Number(flaggedOrder.total).toLocaleString()}</p>
+                    <p><strong>Action needed:</strong> Refund the customer via Paystack dashboard or OPay dashboard, 
+                    then update the order to <code>refunded</code>.</p>
+                `,
+								type: 'stock_failure_alert',
+							});
+						} catch (mailErr) {
+							console.error('[stock-alert] failed:', mailErr.message);
+						}
+					})();
+					return { order: flaggedOrder, needsAttention: true };
 				}
 			}
 		}
@@ -648,29 +714,35 @@ app.patch('/me/password', passwordLimiter, requireAuth, async (req, res) => {
 });
 
 app.post('/login', loginLimiter, async (req, res) => {
+	const { password, rememberMe } = req.body;
+	const email = String(req.body.email || '')
+		.trim()
+		.toLowerCase();
+
+	if (!email || typeof password !== 'string' || !password) {
+		return res.status(400).json({ error: 'Email and password are required' });
+	}
+
+	if (isLocked(email)) {
+		return res.status(429).json({
+			error: 'Too many failed attempts. Please wait 15 minutes and try again.',
+		});
+	}
+
 	try {
-		const { password, rememberMe } = req.body;
-		const email = String(req.body.email || '')
-			.trim()
-			.toLowerCase();
-
-		if (!email || typeof password !== 'string' || !password) {
-			return res.status(400).json({ error: 'Email and password are required' });
-		}
-
 		const result = await pool.query('SELECT * FROM users WHERE email = $1', [
 			email,
 		]);
-
-		if (result.rows.length === 0) {
-			return res.status(401).json({ error: 'Invalid email or password' });
-		}
-
 		const user = result.rows[0];
 
-		const passwordMatches = await bcrypt.compare(password, user.password_hash);
+		// Always run one bcrypt check, so an unknown email takes as long as a wrong password
+		const passwordMatches = await bcrypt.compare(
+			password,
+			user ? user.password_hash : DUMMY_HASH,
+		);
 
 		if (!passwordMatches) {
+			const count = recordFailedLogin(email);
 			return res.status(401).json({ error: 'Invalid email or password' });
 		}
 
@@ -1646,6 +1718,7 @@ app.use('/opay', require('./routes/opayPayments'));
 app.use('/customer', require('./routes/customer'));
 // app.use('/support', require('./routes/supportChat'));
 app.use('/support', require('./routes/geminiSupport'));
+app.use('/auth', require('./routes/passwordReset'));
 
 const PORT = process.env.PORT || 3000;
 // Start the pending-payments reconciliation job

@@ -9,7 +9,11 @@ const upload = multer({
 	storage: multer.memoryStorage(),
 	limits: { fileSize: 8 * 1024 * 1024 },
 });
+const productsLegacy = require('./productsLegacy');
 
+function clearProductCache() {
+	if (productsLegacy._cache) productsLegacy._cache.clear();
+}
 router.use(requireAuth, requireAdmin);
 
 function slugify(text) {

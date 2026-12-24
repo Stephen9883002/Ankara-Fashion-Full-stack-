@@ -561,21 +561,27 @@ function orderConfirmedEmailHtml(order) {
 }
 
 async function sendOrderConfirmationEmail(order) {
-	try {
-		if (!order || !order.email) return { ok: false, reason: 'No email' };
-		await sendEmail({
-			to: { email: order.email, name: order.full_name },
-			subject: `Order confirmed: ${order.order_number} — Ankara Fashion`,
-			htmlContent: orderConfirmedEmailHtml(order),
-			type: 'order_confirmed',
-		});
-		return { ok: true };
-	} catch (err) {
-		console.error(
-			'Order confirmation email failed:',
-			err.response?.data || err.message,
-		);
-		return { ok: false, reason: err.message };
+	for (let attempt = 0; attempt < 3; attempt++) {
+		try {
+			if (!order || !order.email) return { ok: false, reason: 'No email' };
+			await sendEmail({
+				to: { email: order.email, name: order.full_name },
+				subject: `Order confirmed: ${order.order_number} — Ankara Fashion`,
+				htmlContent: orderConfirmedEmailHtml(order),
+				type: 'order_confirmed',
+			});
+			return { ok: true };
+		} catch (err) {
+			if (attempt === 2) {
+				console.error(
+					`Order confirmation email failed after 3 attempts for #${order.id}:`,
+					err.message,
+				);
+				// Store in a failed_emails table for manual retry (optional)
+				return { ok: false, reason: err.message };
+			}
+			await new Promise((r) => setTimeout(r, 3000 * (attempt + 1)));
+		}
 	}
 }
 
