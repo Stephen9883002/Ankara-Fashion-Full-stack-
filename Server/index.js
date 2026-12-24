@@ -29,10 +29,16 @@ const { generateOrderNumber, normalizeOrderNumber } = require('./orderNumber');
 
 app.use(
 	cors({
-		origin: ['http://localhost:5173', 'http://localhost:3000'],
+		origin: [
+			'http://localhost:5173',
+			'http://localhost:3000',
+			'https://kwik-fashiondev.vercel.app',
+			'https://kwik-fashion-dev-git-main-stephen-9fc6.vercel.app',
+		],
 		credentials: true,
 		allowedHeaders: ['Content-Type', 'Authorization'],
 		methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+		optionsSuccessStatus: 200,
 	}),
 );
 
