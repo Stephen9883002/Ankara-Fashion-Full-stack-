@@ -1,7 +1,7 @@
 const jwt = require('jsonwebtoken');
 const pool = require('../db');
 
-function requireAuth(req, res, next) {
+async function requireAuth(req, res, next) {
 	const authHeader = req.headers.authorization;
 
 	if (!authHeader || !authHeader.startsWith('Bearer ')) {
@@ -12,6 +12,23 @@ function requireAuth(req, res, next) {
 
 	try {
 		const decoded = jwt.verify(token, process.env.JWT_SECRET);
+
+		const check = await pool.query(
+			'SELECT password_changed_at FROM users WHERE id = $1',
+			[decoded.id],
+		);
+
+		if (check.rows.length === 0) {
+			return res.status(401).json({ error: 'User no longer exists' });
+		}
+
+		const changedAt = check.rows[0]?.password_changed_at;
+		if (changedAt && decoded.iat * 1000 < new Date(changedAt).getTime()) {
+			return res
+				.status(401)
+				.json({ error: 'Token invalidated. Please log in again.' });
+		}
+
 		req.user = decoded;
 		next();
 	} catch (error) {

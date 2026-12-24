@@ -81,6 +81,17 @@ const SEARCH_CATEGORY_MAP = {
 	everyday: 'modern',
 	street: 'modern',
 };
+const cache = new Map();
+
+function getCached(key, ttlMs = 60000) {
+	const entry = cache.get(key);
+	if (entry && Date.now() - entry.at < ttlMs) return entry.data;
+	return null;
+}
+
+function setCached(key, data) {
+	cache.set(key, { data, at: Date.now() });
+}
 // GET /bundles — returns all bundles with their included products
 router.get('/bundles', async (req, res) => {
 	try {
@@ -165,6 +176,19 @@ router.get('/', async (req, res) => {
 		const maxPrice =
 			req.query.maxPrice != null ? Number(req.query.maxPrice) : null;
 		const sort = String(req.query.sort || '').trim();
+
+		const cacheKey = JSON.stringify({
+			search,
+			category,
+			section,
+			minPrice,
+			maxPrice,
+			sort,
+		});
+		const cached = getCached(cacheKey);
+		if (cached) {
+			return res.json(cached);
+		}
 
 		const conditions = [];
 		const values = [];
@@ -285,6 +309,8 @@ router.get('/', async (req, res) => {
 				isFeatured: row.is_featured,
 			};
 		});
+
+		setCached(cacheKey, products);
 
 		res.json(products);
 	} catch (error) {
