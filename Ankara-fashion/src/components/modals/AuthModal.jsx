@@ -346,6 +346,19 @@ function AuthModal(props) {
 									/>
 									<span>Remember me</span>
 								</label>
+								<div style={{ textAlign: 'right', marginTop: '-4px' }}>
+									<a
+										href="/forgot-password"
+										style={{
+											fontSize: '0.78rem',
+											color: '#b8760e',
+											textDecoration: 'underline',
+											fontWeight: 600,
+										}}
+									>
+										Forgot password?
+									</a>
+								</div>
 
 								<button
 									type="submit"

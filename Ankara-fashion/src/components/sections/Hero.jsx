@@ -1,18 +1,8 @@
-import { useState, useRef, useEffect } from 'react';
 import '../../components/sections/premium-hero.css';
 import { useNavigate } from 'react-router-dom';
 
-const HERO_VIDEOS = [
-	'/video/video1.mp4.mp4',
-	'/video/video1.mp4.mp4',
-	'/video/video1.mp4.mp4',
-];
-
 function Hero() {
 	const navigate = useNavigate();
-	const [currentIndex, setCurrentIndex] = useState(0);
-	const [isFading, setIsFading] = useState(false);
-	const videoRef = useRef(null);
 
 	function goToCategory(slug) {
 		navigate('/category/' + slug);
@@ -23,22 +13,6 @@ function Hero() {
 		if (el) el.scrollIntoView({ behavior: 'smooth' });
 	}
 
-	function handleVideoEnd() {
-		setIsFading(true);
-		setTimeout(() => {
-			setCurrentIndex((prev) => (prev + 1) % HERO_VIDEOS.length);
-			setIsFading(false);
-		}, 300);
-	}
-
-	useEffect(() => {
-		if (videoRef.current) {
-			videoRef.current.load();
-			videoRef.current.play().catch(() => {});
-		}
-	}, [currentIndex]);
-
-	// Each tag now goes directly to its real category page
 	const quickTags = [
 		{ label: 'Ankara', slug: 'ankara' },
 		{ label: 'Womenswear', slug: 'womenswear' },
@@ -54,16 +28,13 @@ function Hero() {
 			<div className="ankara-hero-frame">
 				<div className="ankara-hero-inner-content">
 					<span className="ankara-hero-eyebrow">New Ankara Collection</span>
-
 					<h1 className="ankara-hero-title-main">
 						Fashion That Speaks For You
 					</h1>
-
 					<p className="ankara-hero-description">
 						Discover premium fashion pieces, elegant styles and timeless outfits
 						curated for every occasion.
 					</p>
-
 					<div className="ankara-hero-cta-group">
 						<button
 							className="ankara-hero-cta-action"
@@ -75,7 +46,6 @@ function Hero() {
 								arrow_forward
 							</span>
 						</button>
-
 						<button
 							className="ankara-hero-cta-secondary"
 							type="button"
@@ -84,7 +54,6 @@ function Hero() {
 							New Arrivals
 						</button>
 					</div>
-
 					<div className="ankara-hero-tags" aria-label="Featured departments">
 						{quickTags.map((tag) => (
 							<button
@@ -101,13 +70,14 @@ function Hero() {
 
 				<div className="ankara-hero-visual-pane" aria-hidden="true">
 					<video
-						ref={videoRef}
-						className={`ankara-hero-video ${isFading ? 'is-fading' : ''}`}
-						src={HERO_VIDEOS[currentIndex]}
+						className="ankara-hero-video"
+						src="/video/video.mp4"
+						poster="/images/hero-fallback.jpg"
 						autoPlay
+						loop
 						muted
 						playsInline
-						onEnded={handleVideoEnd}
+						preload="auto"
 					/>
 					<div className="ankara-hero-visual-overlay" />
 				</div>

@@ -42,6 +42,8 @@ import ContactSection from './components/sections/ContactSection';
 import AdminDeliveryFeesPage from './Admin/AdminDeliveryFeesPage';
 import OpayReturnPage from './components/pages/OpayReturnPage';
 import SupportChat from './components/support/SupportChat';
+import ForgotPasswordPage from './components/pages/ForgotPasswordPage';
+import ResetPasswordPage from './components/pages/ResetPasswordPage';
 function readSavedSession(key) {
 	return localStorage.getItem(key) || sessionStorage.getItem(key);
 }
@@ -343,6 +345,8 @@ function App() {
 						</>
 					}
 				/>
+				<Route path="/forgot-password" element={<ForgotPasswordPage />} />
+				<Route path="/reset-password" element={<ResetPasswordPage />} />
 				<Route
 					path="/search"
 					element={
