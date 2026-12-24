@@ -22,6 +22,30 @@ const {
 } = require('./rateLimiters');
 const failedAttempts = new Map();
 
+function recordFailedLogin(email) {
+	const now = Date.now();
+	const key = String(email || '').toLowerCase();
+	const entry = failedAttempts.get(key) || { count: 0, first: now };
+	if (now - entry.first > 15 * 60 * 1000) {
+		entry.count = 0;
+		entry.first = now;
+	}
+	entry.count += 1;
+	failedAttempts.set(key, entry);
+	return entry.count;
+}
+
+function isLocked(email) {
+	const entry = failedAttempts.get(String(email || '').toLowerCase());
+	if (!entry) return false;
+	const now = Date.now();
+	if (now - entry.first > 15 * 60 * 1000) {
+		failedAttempts.delete(String(email || '').toLowerCase());
+		return false;
+	}
+	return entry.count >= 10;
+}
+
 const REVENUE_STATUSES = ['paid', 'processing', 'shipped', 'delivered'];
 const EDITABLE_STATUSES = ['pending', 'paid', 'needs_attention', 'processing'];
 
@@ -125,6 +149,7 @@ function optionalAuth(req, res, next) {
 
 	next();
 }
+
 app.post('/admin/login', loginLimiter, async (req, res) => {
 	const { password } = req.body;
 	const email = String(req.body.email || '')
