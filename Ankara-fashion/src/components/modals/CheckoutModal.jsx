@@ -2,6 +2,27 @@ import '../../components/modals/checkout-modal.css';
 import { useState, useRef, useEffect } from 'react';
 import { API_URL } from '../../config';
 
+let paystackLoading = null;
+
+function loadPaystackScript() {
+	if (window.PaystackPop) return Promise.resolve();
+	if (paystackLoading) return paystackLoading;
+
+	paystackLoading = new Promise((resolve, reject) => {
+		const script = document.createElement('script');
+		script.src = 'https://js.paystack.co/v1/inline.js';
+		script.async = true;
+		script.onload = () => resolve();
+		script.onerror = () => {
+			paystackLoading = null;
+			reject(new Error('Failed to load Paystack'));
+		};
+		document.body.appendChild(script);
+	});
+
+	return paystackLoading;
+}
+
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function CheckoutModal(props) {
@@ -322,10 +343,10 @@ function CheckoutModal(props) {
 			setCheckoutError('Please select a delivery zone before paying.');
 			return;
 		}
-		if (!window.PaystackPop || typeof window.PaystackPop.setup !== 'function') {
-			setCheckoutError(
-				'The payment library is still loading. Please try again in a moment.',
-			);
+		try {
+			await loadPaystackScript();
+		} catch {
+			setCheckoutError('Could not load payment library. Please try again.');
 			return;
 		}
 

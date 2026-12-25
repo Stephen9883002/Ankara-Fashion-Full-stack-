@@ -10,7 +10,7 @@ const CATEGORY_IMAGES = {
 	shoes: './img/shoe.jpeg',
 	jewelry: './img/necklace 1a.jpeg',
 	bags: './img/hand bag 1A.jpeg',
-	watches: './img/watch.PNG',
+	watches: './img/watch.jpg',
 	ankara: './img/ladies top 1a.jpeg',
 
 	corporate: './image/local 1 (4).jpeg',

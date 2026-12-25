@@ -2,20 +2,80 @@
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
-		<link rel="icon" type="image/svg+xml" href="public/img/ANK-LOGO.PNG" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Ankarafashion.com</title>
-		<link
-			rel="stylesheet"
-			href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-		/>
-		<link href="https://googleapis.com" rel="stylesheet" />
-		<link
-			href="https://fonts.googleapis.com/css2?family=Material+Icons+Sharp"
-			rel="stylesheet"
+
+		<!-- Favicon — root path, PNG type -->
+		<link rel="icon" type="image/png" href="/img/ANK-LOGO.PNG" />
+
+		<!-- SEO meta -->
+		<title>Ankara Fashion — Premium Nigerian Ankara & Fashion Store</title>
+		<meta
+			name="description"
+			content="Shop premium Ankara fashion in Lagos — dresses, menswear, womenswear, shoes, jewelry, bags, watches. Free delivery in Lagos. Paystack & OPay checkout."
 		/>
 
-		<script src="https://js.paystack.co/v1/inline.js" defer></script>
+		<!-- Open Graph — social sharing -->
+		<meta
+			property="og:title"
+			content="Ankara Fashion — Premium Nigerian Ankara & Fashion Store"
+		/>
+		<meta
+			property="og:description"
+			content="Shop premium Ankara fashion in Lagos — dresses, menswear, womenswear, shoes, jewelry, bags, watches."
+		/>
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content="https://kwik-fashiondev.vercel.app" />
+		<meta
+			property="og:image"
+			content="https://kwik-fashiondev.vercel.app/img/ANK-LOGO.PNG"
+		/>
+		<meta name="twitter:card" content="summary_large_image" />
+
+		<!-- Preconnect — saves DNS + TLS time for critical third parties -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+		<link
+			rel="preconnect"
+			href="https://ankara-fashion-full-stack.onrender.com"
+		/>
+
+		<!-- Font Awesome — preload + async (non-blocking) -->
+		<link
+			rel="preload"
+			as="style"
+			href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+			onload="
+				this.onload = null;
+				this.rel = 'stylesheet';
+			"
+		/>
+		<noscript>
+			<link
+				rel="stylesheet"
+				href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+			/>
+		</noscript>
+
+		<!-- Material Icons — preload + async -->
+		<link
+			rel="preload"
+			as="style"
+			href="https://fonts.googleapis.com/css2?family=Material+Icons+Sharp"
+			onload="
+				this.onload = null;
+				this.rel = 'stylesheet';
+			"
+		/>
+		<noscript>
+			<link
+				href="https://fonts.googleapis.com/css2?family=Material+Icons+Sharp"
+				rel="stylesheet"
+			/>
+		</noscript>
+
+		<!-- ❌ REMOVED: broken googleapis.com link -->
+		<!-- ❌ REMOVED: Paystack script — now loaded on-demand in CheckoutModal -->
 	</head>
 	<body>
 		<div id="root"></div>
