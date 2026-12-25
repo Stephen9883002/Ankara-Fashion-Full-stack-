@@ -303,3 +303,26 @@
 		width: 100%;
 	}
 }
+/* Mobile shows the image, hides the video */
+.ankara-hero-image {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.ankara-hero-video {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: none;
+}
+
+@media (min-width: 768px) {
+	.ankara-hero-image {
+		display: none;
+	}
+	.ankara-hero-video {
+		display: block;
+	}
+}

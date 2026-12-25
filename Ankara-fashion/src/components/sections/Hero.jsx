@@ -68,7 +68,7 @@ function Hero() {
 					</div>
 				</div>
 
-				<div className="ankara-hero-visual-pane" aria-hidden="true">
+				{/* <div className="ankara-hero-visual-pane" aria-hidden="true">
 					<video
 						className="ankara-hero-video"
 						src="/video/lady.mp4"
@@ -79,6 +79,37 @@ function Hero() {
 						playsInline
 						preload="auto"
 					/>
+					<div className="ankara-hero-visual-overlay" />
+				</div> */}
+				<div className="ankara-hero-visual-pane" aria-hidden="true">
+					{/* Static image for mobile — LCP fast */}
+					<picture className="ankara-hero-image-wrap">
+						<source
+							media="(max-width: 767px)"
+							srcSet="/img/hero-fallback.jpeg"
+							type="img/jpeg"
+						/>
+						<img
+							className="ankara-hero-image"
+							src="/img/hero-fallback.jpeg"
+							alt="Ankara Fashion — Premium Nigerian Ankara Collection"
+							fetchPriority="high"
+							decoding="async"
+						/>
+					</picture>
+
+					{/* Video for desktop only — avoids mobile LCP penalty */}
+					<video
+						className="ankara-hero-video"
+						src="/video/videos.mp4"
+						poster="/img/hero-fallback.JPEG"
+						autoPlay
+						loop
+						muted
+						playsInline
+						preload="metadata"
+					/>
+
 					<div className="ankara-hero-visual-overlay" />
 				</div>
 			</div>
