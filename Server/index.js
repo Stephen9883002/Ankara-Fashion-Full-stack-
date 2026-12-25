@@ -1744,6 +1744,7 @@ app.use('/customer', require('./routes/customer'));
 // app.use('/support', require('./routes/supportChat'));
 app.use('/support', require('./routes/geminiSupport'));
 app.use('/auth', require('./routes/passwordReset'));
+app.use('/', require('./routes/sitemap'));
 
 const PORT = process.env.PORT || 3000;
 // Start the pending-payments reconciliation job
