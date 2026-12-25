@@ -71,7 +71,7 @@ function Hero() {
 				<div className="ankara-hero-visual-pane" aria-hidden="true">
 					<video
 						className="ankara-hero-video"
-						src="/video/video.mp4"
+						src="/video/videos.mp4"
 						poster="/images/hero-fallback.jpg"
 						autoPlay
 						loop
