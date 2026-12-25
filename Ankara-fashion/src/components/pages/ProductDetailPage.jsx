@@ -165,7 +165,7 @@ function ProductDetailPage({ onAddToCart, onBuyNow }) {
 				product.stock > 0
 					? 'https://schema.org/InStock'
 					: 'https://schema.org/OutOfStock',
-			url: `https://kwik-fashiondev.vercel.app/product/${product.slug}`,
+			url: `https://ankarafashion.vercel.app/product/${product.slug}`,
 			seller: {
 				'@type': 'Organization',
 				name: 'Ankara Fashion',
@@ -187,7 +187,7 @@ function ProductDetailPage({ onAddToCart, onBuyNow }) {
 							product.stock > 0
 								? 'https://schema.org/InStock'
 								: 'https://schema.org/OutOfStock',
-						url: `https://kwik-fashiondev.vercel.app/product/${product.slug}`,
+						url: `https://ankarafashion.vercel.app/product/${product.slug}`,
 					},
 				}
 			: {}),

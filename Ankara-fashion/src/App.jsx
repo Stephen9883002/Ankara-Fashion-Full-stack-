@@ -50,8 +50,8 @@ const ORGANIZATION_SCHEMA = {
 	'@context': 'https://schema.org',
 	'@type': 'Organization',
 	name: 'Ankara Fashion',
-	url: 'https://kwik-fashiondev.vercel.app',
-	logo: 'https://kwik-fashiondev.vercel.app/img/ANK-LOGO.PNG',
+	url: 'https://ankarafashion.vercel.app',
+	logo: 'https://ankarafashion.vercel.app/img/ANK-LOGO.PNG',
 	description:
 		'Premium Nigerian Ankara fashion — dresses, menswear, womenswear, shoes, jewelry, bags, watches.',
 	address: {

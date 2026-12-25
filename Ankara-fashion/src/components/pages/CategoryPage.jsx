@@ -46,14 +46,14 @@ function CategoryPage({ onAddToCart, onBuyNow }) {
 		'@type': 'CollectionPage',
 		name: `${slug} — Ankara Fashion`,
 		description: `Shop ${slug} at Ankara Fashion — premium Nigerian fashion.`,
-		url: `https://kwik-fashiondev.vercel.app/category/${slug}`,
+		url: `https://ankarafashion.vercel.app/category/${slug}`,
 		mainEntity: {
 			'@type': 'ItemList',
 			numberOfItems: products.length,
 			itemListElement: products.slice(0, 10).map((p, i) => ({
 				'@type': 'ListItem',
 				position: i + 1,
-				url: `https://kwik-fashiondev.vercel.app/product/${p.slug}`,
+				url: `https://ankarafashion.vercel.app/product/${p.slug}`,
 				name: p.title,
 			})),
 		},
