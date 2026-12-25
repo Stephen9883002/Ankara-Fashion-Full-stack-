@@ -56,7 +56,7 @@ app.use(
 		origin: [
 			'http://localhost:5173',
 			'http://localhost:3000',
-			'https://kwik-fashiondev.vercel.app',
+			'https://ankarafashion.vercel.app',
 			'https://kwik-fashion-dev-git-main-stephen-9fc6.vercel.app',
 		],
 		credentials: true,

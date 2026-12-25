@@ -3,7 +3,7 @@ const pool = require('../db');
 
 const router = express.Router();
 
-const BASE_URL = 'https://kwik-fashiondev.vercel.app';
+const BASE_URL = 'https://ankarafashion.vercel.app';
 
 router.get('/sitemap.xml', async (req, res) => {
 	try {
