@@ -41,68 +41,93 @@ function CategoryPage({ onAddToCart, onBuyNow }) {
 		};
 	}, [slug]);
 
+	const categorySchema = {
+		'@context': 'https://schema.org',
+		'@type': 'CollectionPage',
+		name: `${slug} — Ankara Fashion`,
+		description: `Shop ${slug} at Ankara Fashion — premium Nigerian fashion.`,
+		url: `https://kwik-fashiondev.vercel.app/category/${slug}`,
+		mainEntity: {
+			'@type': 'ItemList',
+			numberOfItems: products.length,
+			itemListElement: products.slice(0, 10).map((p, i) => ({
+				'@type': 'ListItem',
+				position: i + 1,
+				url: `https://kwik-fashiondev.vercel.app/product/${p.slug}`,
+				name: p.title,
+			})),
+		},
+	};
+
 	return (
-		<section
-			className="category-page-content"
-			style={{
-				padding: '0 1rem 2rem',
-				maxWidth: 1200,
-				margin: '0 auto',
-				marginTop: '50px',
-			}}
-		>
-			<button
-				type="button"
-				onClick={() => navigate('/')}
+		<>
+			<script
+				type="application/ld+json"
+				dangerouslySetInnerHTML={{ __html: JSON.stringify(categorySchema) }}
+			/>
+
+			<section
+				className="category-page-content"
 				style={{
-					marginBottom: '1rem',
-					padding: '0.5rem 0.9rem',
-					borderRadius: 8,
-					border: '1px solid #ddd',
-					background: '#fff',
-					cursor: 'pointer',
+					padding: '0 1rem 2rem',
+					maxWidth: 1200,
+					margin: '0 auto',
+					marginTop: '50px',
 				}}
 			>
-				← Back to Home
-			</button>
+				<button
+					type="button"
+					onClick={() => navigate('/')}
+					style={{
+						marginBottom: '1rem',
+						padding: '0.5rem 0.9rem',
+						borderRadius: 8,
+						border: '1px solid #ddd',
+						background: '#fff',
+						cursor: 'pointer',
+					}}
+				>
+					← Back to Home
+				</button>
 
-			<h1 style={{ textTransform: 'capitalize', marginBottom: '0.5rem' }}>
-				{slug}
-			</h1>
-			<p style={{ color: '#666', marginBottom: '1.5rem' }}>
-				{loading
-					? 'Loading...'
-					: `${products.length} product${products.length === 1 ? '' : 's'}`}
-			</p>
+				<h1 style={{ textTransform: 'capitalize', marginBottom: '0.5rem' }}>
+					{slug}
+				</h1>
+				<p style={{ color: '#666', marginBottom: '1.5rem' }}>
+					{loading
+						? 'Loading...'
+						: `${products.length} product${products.length === 1 ? '' : 's'}`}
+				</p>
 
-			{error && <p style={{ color: 'red' }}>{error}</p>}
+				{error && <p style={{ color: 'red' }}>{error}</p>}
 
-			{!loading && !error && products.length === 0 && (
-				<p>No products in this category yet.</p>
-			)}
+				{!loading && !error && products.length === 0 && (
+					<p>No products in this category yet.</p>
+				)}
 
-			<div className="product-grid">
-				{products.map((p) => (
-					<ProductCard
-						productId={p.id}
-						slug={p.slug}
-						image={p.image}
-						images={p.images}
-						title={p.title}
-						description={p.description}
-						price={p.price}
-						compareAtPrice={p.compareAtPrice}
-						stock={p.stock}
-						variants={p.variants}
-						category={p.category}
-						statusText={p.statusText}
-						statusClass={p.statusClass}
-						onBuyNow={() => onBuyNow && onBuyNow(p)}
-						onAddToCart={() => onAddToCart && onAddToCart(p)}
-					/>
-				))}
-			</div>
-		</section>
+				<div className="product-grid">
+					{products.map((p) => (
+						<ProductCard
+							productId={p.id}
+							slug={p.slug}
+							image={p.image}
+							images={p.images}
+							title={p.title}
+							description={p.description}
+							price={p.price}
+							compareAtPrice={p.compareAtPrice}
+							stock={p.stock}
+							variants={p.variants}
+							category={p.category}
+							statusText={p.statusText}
+							statusClass={p.statusClass}
+							onBuyNow={() => onBuyNow && onBuyNow(p)}
+							onAddToCart={() => onAddToCart && onAddToCart(p)}
+						/>
+					))}
+				</div>
+			</section>
+		</>
 	);
 }
 

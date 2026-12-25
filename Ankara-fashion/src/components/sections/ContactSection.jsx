@@ -47,6 +47,53 @@ const CONTACT_INFO = {
 	location: 'Lagos, Nigeria',
 };
 
+const FAQ_SCHEMA = {
+	'@context': 'https://schema.org',
+	'@type': 'FAQPage',
+	mainEntity: [
+		{
+			'@type': 'Question',
+			name: 'How long does delivery take in Lagos?',
+			acceptedAnswer: {
+				'@type': 'Answer',
+				text: 'Lagos Island and Mainland Near — 1–2 business days. Mainland Far — 2–3 business days. Outside Lagos — 3–5 business days.',
+			},
+		},
+		{
+			'@type': 'Question',
+			name: 'Can I pay on delivery?',
+			acceptedAnswer: {
+				'@type': 'Answer',
+				text: 'Yes. Pay on Delivery is available after 3 successful orders. You can also pay with Paystack or OPay.',
+			},
+		},
+		{
+			'@type': 'Question',
+			name: 'Do you deliver outside Lagos?',
+			acceptedAnswer: {
+				'@type': 'Answer',
+				text: 'No at the moment we do not deliver outside lagos state but very soon  we will.',
+			},
+		},
+		{
+			'@type': 'Question',
+			name: 'What are your delivery fees?',
+			acceptedAnswer: {
+				'@type': 'Answer',
+				text: 'Lagos Island ₦3,000. Lagos Mainland (Near) ₦3,500. Lagos Mainland (Far) ₦4,500. Outside Lagos ₦7,000. Pickup at Store is free.',
+			},
+		},
+		{
+			'@type': 'Question',
+			name: 'Can I pick up my order in person?',
+			acceptedAnswer: {
+				'@type': 'Answer',
+				text: 'Yes. Choose "Pickup at Store" at checkout for free pickup at our Lagos store.',
+			},
+		},
+	],
+};
+
 function ContactSection() {
 	const [name, setName] = useState('');
 	const [email, setEmail] = useState('');
@@ -128,6 +175,10 @@ function ContactSection() {
 
 	return (
 		<section className="cs-section" id="contact">
+			<script
+				type="application/ld+json"
+				dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_SCHEMA) }}
+			/>
 			<div className="cs-shell">
 				<div className="cs-header">
 					<h2 className="cs-title">Contact Us</h2>

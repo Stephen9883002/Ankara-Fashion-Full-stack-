@@ -44,6 +44,35 @@ import OpayReturnPage from './components/pages/OpayReturnPage';
 import SupportChat from './components/support/SupportChat';
 import ForgotPasswordPage from './components/pages/ForgotPasswordPage';
 import ResetPasswordPage from './components/pages/ResetPasswordPage';
+import FAQSection from './components/sections/FAQSection.jsx';
+
+const ORGANIZATION_SCHEMA = {
+	'@context': 'https://schema.org',
+	'@type': 'Organization',
+	name: 'Ankara Fashion',
+	url: 'https://kwik-fashiondev.vercel.app',
+	logo: 'https://kwik-fashiondev.vercel.app/img/ANK-LOGO.PNG',
+	description:
+		'Premium Nigerian Ankara fashion — dresses, menswear, womenswear, shoes, jewelry, bags, watches.',
+	address: {
+		'@type': 'PostalAddress',
+		addressLocality: 'Lagos',
+		addressCountry: 'NG',
+	},
+	contactPoint: {
+		'@type': 'ContactPoint',
+		telephone: '+234-701-951-8494',
+		contactType: 'customer service',
+		areaServed: 'NG',
+		availableLanguage: ['en'],
+	},
+	sameAs: [
+		// Add your social URLs — uncomment and fill when ready
+		// 'https://www.instagram.com/ankarafashion',
+		// 'https://www.tiktok.com/@ankarafashion',
+		// 'https://www.facebook.com/ankarafashion',
+	],
+};
 function readSavedSession(key) {
 	return localStorage.getItem(key) || sessionStorage.getItem(key);
 }
@@ -271,6 +300,13 @@ function App() {
 					path="/"
 					element={
 						<>
+							<script
+								type="application/ld+json"
+								dangerouslySetInnerHTML={{
+									__html: JSON.stringify(ORGANIZATION_SCHEMA),
+								}}
+							/>
+
 							<Navbar
 								onSearch={handleSearch}
 								cartItems={cartItems}
@@ -306,6 +342,7 @@ function App() {
 
 							<AboutBrand />
 							<ContactSection />
+							<FAQSection />
 							<TrustSection />
 
 							<WhyUs />
