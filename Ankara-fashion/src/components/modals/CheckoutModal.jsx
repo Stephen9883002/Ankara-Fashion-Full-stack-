@@ -584,13 +584,12 @@ function CheckoutModal(props) {
 										with us see again.
 									</p> */}
 								</div>
-
+								{/* 
 								<div
 									className={`co-pay ${paymentMethod === 'opay' ? 'co-pay-active' : ''}`}
 									onClick={() => setPaymentMethod('opay')}
 									role="button"
 									tabIndex={0}
-									require="false"
 									onKeyDown={(e) => {
 										if (e.key === 'Enter' || e.key === ' ') {
 											e.preventDefault();
@@ -605,10 +604,10 @@ function CheckoutModal(props) {
 										)}
 										<span className="co-pay-name">OPay</span>
 									</div>
-									<p className="co-pay-desc">
+									<p className="co-pay-desc" disabled>
 										Pay with OPay wallet, bank transfer, or USSD.
 									</p>
-								</div>
+								</div> */}
 								<div
 									className={`co-pay ${paymentMethod === 'paystack' ? 'co-pay-active' : ''}`}
 									onClick={() => setPaymentMethod('paystack')}
@@ -665,7 +664,7 @@ function CheckoutModal(props) {
 											? 'Pay cash when your order arrives.'
 											: podStatus
 												? `Unlocks after ${podStatus.threshold} successful orders. You have ${podStatus.orderCount} so far — ${podStatus.remaining} more to go.`
-												: 'Enter your email to check eligibility.'}
+												: 'Unlock after 3 succesfull order enter email for eligibility.'}
 									</p>
 								</div>
 							</div>
