@@ -45,6 +45,7 @@ import SupportChat from './components/support/SupportChat';
 import ForgotPasswordPage from './components/pages/ForgotPasswordPage';
 import ResetPasswordPage from './components/pages/ResetPasswordPage';
 import FAQSection from './components/sections/FAQSection.jsx';
+import { Analytics } from '@vercel/analytics/react';
 
 const ORGANIZATION_SCHEMA = {
 	'@context': 'https://schema.org',
@@ -501,6 +502,7 @@ function App() {
 					<SupportChat />
 				</>
 			)}
+			<Analytics />
 		</>
 	);
 }
