@@ -179,8 +179,8 @@ function CheckoutModal(props) {
 				body: JSON.stringify({
 					reference: checkoutData.reference,
 					returnUrl: `${window.location.origin}/opay/return?reference=${checkoutData.reference}`,
-					callbackUrl:
-						'https://undertow-tumbling-wheat.ngrok-free.dev/opay/callback',
+					// ✅ CHANGE THIS — from ngrok to live Render URL
+					callbackUrl: `${API_URL}/opay/callback`,
 				}),
 			});
 
