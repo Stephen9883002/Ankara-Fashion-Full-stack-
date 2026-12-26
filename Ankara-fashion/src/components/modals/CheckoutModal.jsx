@@ -179,7 +179,7 @@ function CheckoutModal(props) {
 				body: JSON.stringify({
 					reference: checkoutData.reference,
 					returnUrl: `${window.location.origin}/opay/return?reference=${checkoutData.reference}`,
-					// ✅ CHANGE THIS — from ngrok to live Render URL
+
 					callbackUrl: `${API_URL}/opay/callback`,
 				}),
 			});
