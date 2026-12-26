@@ -339,17 +339,10 @@ router.get('/status/:reference', async (req, res) => {
 			const statusResult = await queryCashierStatus(reference);
 
 			if (statusResult.status === 'SUCCESS') {
-				// ALSO update the linked order
-				if (p.order_id) {
-					await client.query(
-						"UPDATE orders SET status = 'paid' WHERE id = $1 AND status = 'pending'",
-						[p.order_id],
-					);
-				}
-				// Mark paid with row lock
 				const client = await pool.connect();
 				try {
 					await client.query('BEGIN');
+
 					const locked = await client.query(
 						'SELECT * FROM payments WHERE reference = $1 FOR UPDATE',
 						[reference],
@@ -369,11 +362,21 @@ router.get('/status/:reference', async (req, res) => {
 							await client.query('COMMIT');
 							return res.json({ status: 'review', paid: false });
 						}
+
 						await client.query(
 							`UPDATE payments SET status = 'paid', opay_status = 'SUCCESS', paid_at = now(), updated_at = now() WHERE reference = $1`,
 							[reference],
 						);
+
+						if (p.order_id) {
+							await client.query(
+								"UPDATE orders SET status = 'paid' WHERE id = $1 AND status = 'pending'",
+								[p.order_id],
+							);
+							console.log(`[opay/status] order #${p.order_id} marked PAID`);
+						}
 					}
+
 					await client.query('COMMIT');
 				} catch (txErr) {
 					await client.query('ROLLBACK').catch(() => {});
