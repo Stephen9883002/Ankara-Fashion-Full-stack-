@@ -576,7 +576,7 @@ function CheckoutModal(props) {
 								<div className="co-pay co-pay-actives">
 									<div className="co-pay-head">
 										<span className="co-pay-badge">Options ✓</span>
-										<span className="co-pay-name">Select One</span>
+										<span className="co-pay-name">Use paystack for now</span>
 									</div>
 									{/* <p className="co-pay-des">
 										Below is the current method of payment that are active
@@ -590,6 +590,7 @@ function CheckoutModal(props) {
 									onClick={() => setPaymentMethod('opay')}
 									role="button"
 									tabIndex={0}
+									require="false"
 									onKeyDown={(e) => {
 										if (e.key === 'Enter' || e.key === ' ') {
 											e.preventDefault();
